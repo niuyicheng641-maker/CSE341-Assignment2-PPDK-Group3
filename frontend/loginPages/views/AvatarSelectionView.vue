@@ -81,6 +81,7 @@
           <h2>{{ store.activeLearner.display_name }}</h2>
         </div>
 
+        <RouterLink class="button" to="/activities">Start learning →</RouterLink>
         <p class="hint">Saved interaction preferences for this learner.</p>
 
         <dl class="preferences-list">
