@@ -15,6 +15,12 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      path: "/activities",
+      name: "activities",
+      component: () => import("../activityPages/Activities.vue"),
+      meta: { requiresClassroomSession: true },
+    },
+    {
       path: "/",
       redirect: "/login",
     },
@@ -54,6 +60,8 @@ router.beforeEach(async (to) => {
 
   try {
     const sessionValid = await store.verifySession();
+    if (sessionValid && to.name === "activities" && store.role !== "child")
+      return { name: "avatar-selection" };
     if (!sessionValid) {
       return {
         name: "teacher-login",
