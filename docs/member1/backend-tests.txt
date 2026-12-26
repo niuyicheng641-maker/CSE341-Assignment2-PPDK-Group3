@@ -1,0 +1,63 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 27 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: rest_framework
+  Apply all migrations: user_login
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying user_login.0001_initial... OK
+  Applying user_login.0002_activity_attempt_reward...test_bad_credentials_and_missing_fields (tests.test_auth_api.UserLoginApiTests.test_bad_credentials_and_missing_fields)
+Wrong or missing credentials yield 401 / 400, never a login. ... ok
+test_case_1_protected_api_without_login_returns_401 (tests.test_auth_api.UserLoginApiTests.test_case_1_protected_api_without_login_returns_401)
+Test case 1: no token at all must not reach a protected endpoint. ... ok
+test_case_2_avatar_selection_without_classroom_session_rejected (tests.test_auth_api.UserLoginApiTests.test_case_2_avatar_selection_without_classroom_session_rejected)
+Test case 2: a teacher login without opening a session is not enough. ... ok
+test_case_3_child_cannot_access_another_learners_preferences (tests.test_auth_api.UserLoginApiTests.test_case_3_child_cannot_access_another_learners_preferences)
+Test case 3: a child token may read only its own preferences. ... ok
+test_case_4_teacher_login_open_list_update_flow (tests.test_auth_api.UserLoginApiTests.test_case_4_teacher_login_open_list_update_flow)
+Test case 4: valid teacher can complete the full avatar workflow. ... ok
+test_case_5_expired_jwt_returns_401 (tests.test_auth_api.UserLoginApiTests.test_case_5_expired_jwt_returns_401)
+Test case 5: a correctly signed but expired JWT must be rejected. ... ok
+test_child_current_session_and_role_restrictions (tests.test_auth_api.UserLoginApiTests.test_child_current_session_and_role_restrictions)
+A child token exposes only its own profile and cannot manage things. ... ok
+test_closing_session_invalidates_child_token (tests.test_auth_api.UserLoginApiTests.test_closing_session_invalidates_child_token)
+Destroying the classroom session kills learner entry immediately. ... ok
+test_forged_access_token_is_rejected (tests.test_auth_api.UserLoginApiTests.test_forged_access_token_is_rejected)
+A token signed with the wrong key cannot be used. ... ok
+test_inactive_teacher_cannot_login (tests.test_auth_api.UserLoginApiTests.test_inactive_teacher_cannot_login)
+An inactive account is forbidden even with the right password. ... ok
+test_learner_profile_create_update_and_default_preferences (tests.test_auth_api.UserLoginApiTests.test_learner_profile_create_update_and_default_preferences)
+Teacher can create/patch learner profiles; duplicate avatars fail. ... ok
+test_logout_revokes_tokens_and_closes_session (tests.test_auth_api.UserLoginApiTests.test_logout_revokes_tokens_and_closes_session)
+Logout invalidates access/refresh/child tokens and the session. ... ok
+test_opening_new_session_invalidates_previous_child_token (tests.test_auth_api.UserLoginApiTests.test_opening_new_session_invalidates_previous_child_token)
+Only one classroom session is active; old child tokens stop working. ... ok
+test_preference_validation_rejects_out_of_range_values (tests.test_auth_api.UserLoginApiTests.test_preference_validation_rejects_out_of_range_values)
+Preference ranges enforced by the API: 400, not a server error. ... ok
+test_refresh_returns_working_tokens (tests.test_auth_api.UserLoginApiTests.test_refresh_returns_working_tokens)
+A teacher refresh token can mint a new access token. ... ok
+test_seed_teacher_password_is_hashed_not_plaintext (tests.test_auth_api.UserLoginApiTests.test_seed_teacher_password_is_hashed_not_plaintext)
+The fixture stores a PBKDF2 hash, never the demo password. ... ok
+test_teacher_cannot_access_another_teachers_learner (tests.test_auth_api.UserLoginApiTests.test_teacher_cannot_access_another_teachers_learner)
+A teacher sees only own learners; another teacher's learner is 403. ... ok
+test_teacher_current_session_without_open_session (tests.test_auth_api.UserLoginApiTests.test_teacher_current_session_without_open_session)
+A valid teacher token without a session sees classroom_session=null. ... ok
+test_badge_progress_by_learner (tests.test_learning.LearningTests.test_badge_progress_by_learner) ... ok
+test_catalog (tests.test_learning.LearningTests.test_catalog) ... ok
+test_extension (tests.test_learning.LearningTests.test_extension) ... ok
+test_history (tests.test_learning.LearningTests.test_history) ... ok
+test_levels (tests.test_learning.LearningTests.test_levels) ... ok
+test_retry (tests.test_learning.LearningTests.test_retry) ... ok
+test_scope (tests.test_learning.LearningTests.test_scope) ... ok
+test_scoring (tests.test_learning.LearningTests.test_scoring) ... ok
+test_validation (tests.test_learning.LearningTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 11.231s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
