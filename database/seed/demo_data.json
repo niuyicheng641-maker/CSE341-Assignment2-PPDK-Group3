@@ -1,0 +1,78 @@
+[
+  {
+    "model": "user_login.teacher",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$sKjwi4PyDZ87isGvp5BJ27$vJsUpwdbaAYyYd+wlyL34rvW6YSyY3znPZUI95xQtmI=",
+      "last_login": null,
+      "username": "teacher1",
+      "first_name": "Cikgu",
+      "last_name": "Aisyah",
+      "email": "teacher1@ppdk.example",
+      "is_active": true,
+      "is_staff": false,
+      "date_joined": "2026-01-01T00:00:00Z",
+      "token_version": 0
+    }
+  },
+  {
+    "model": "user_login.learner",
+    "pk": 1,
+    "fields": {
+      "teacher": 1,
+      "display_name": "Aiman",
+      "avatar_key": "lion"
+    }
+  },
+  {
+    "model": "user_login.learner",
+    "pk": 2,
+    "fields": {
+      "teacher": 1,
+      "display_name": "Siti",
+      "avatar_key": "panda"
+    }
+  },
+  {
+    "model": "user_login.learner",
+    "pk": 3,
+    "fields": {
+      "teacher": 1,
+      "display_name": "Mei Ling",
+      "avatar_key": "fox"
+    }
+  },
+  {
+    "model": "user_login.learnerpreference",
+    "pk": 1,
+    "fields": {
+      "learner": 1,
+      "font_size": 20,
+      "high_contrast": true,
+      "speech_enabled": true,
+      "speech_rate": 4
+    }
+  },
+  {
+    "model": "user_login.learnerpreference",
+    "pk": 2,
+    "fields": {
+      "learner": 2,
+      "font_size": 16,
+      "high_contrast": false,
+      "speech_enabled": true,
+      "speech_rate": 5
+    }
+  },
+  {
+    "model": "user_login.learnerpreference",
+    "pk": 3,
+    "fields": {
+      "learner": 3,
+      "font_size": 24,
+      "high_contrast": true,
+      "speech_enabled": false,
+      "speech_rate": 3
+    }
+  }
+]
