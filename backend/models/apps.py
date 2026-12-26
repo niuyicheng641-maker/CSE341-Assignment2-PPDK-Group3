@@ -25,5 +25,6 @@ class LoginModelsConfig(AppConfig):
             "learner",
             "learner_preference",
             "classroom_session",
+            "learning",
         ):
             import_module(f"{self.name}.{module_name}")
