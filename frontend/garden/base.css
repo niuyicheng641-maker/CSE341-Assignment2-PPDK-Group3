@@ -1,0 +1,66 @@
+@font-face {
+  font-family: Nunito;
+  src: url(./nunito.woff2) format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Baloo;
+  src: url(./baloo-2.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+body {
+  margin: 0;
+}
+.garden,
+.welcome {
+  font:
+    600 18px/1.45 Nunito,
+    system-ui,
+    sans-serif;
+  color: #163e3b;
+}
+.garden *,
+.welcome * {
+  box-sizing: border-box;
+}
+.garden :is(button, a),
+.welcome :is(button, a) {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.garden :is(button, a):focus-visible,
+.welcome :is(input, button, a):focus-visible {
+  outline: 4px solid #cd521b;
+  outline-offset: 3px;
+}
+.brand {
+  font:
+    800 1.4em/1 Baloo,
+    Nunito,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.02em;
+}
+.brand img {
+  width: 1.5em;
+  height: 1.5em;
+}
+.brand span {
+  font:
+    800 0.63em Nunito,
+    sans-serif;
+  letter-spacing: 0;
+  padding-left: 12px;
+  border-left: 1px solid #8fbab1;
+}
+.eyebrow {
+  font:
+    900 0.74em/1.4 Nunito,
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
