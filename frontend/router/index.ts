@@ -79,7 +79,7 @@ const router = createRouter({
   ],
 });
 
-router.beforeEach(async (to) => {
+router.beforeEach(async (to, from) => {
   if (!to.meta.requiresClassroomSession && !to.meta.requiredRole) {
     return true;
   }
@@ -93,6 +93,10 @@ router.beforeEach(async (to) => {
     };
   }
 
+  // Leave the mounted activity intact when session verification is unavailable.
+  // Never enter the requested route without checking its permissions.
+  const keepActivity = from.meta.requiredRole === "child" && store.role === "child";
+  if (keepActivity && !navigator.onLine) return false;
   try {
     const sessionValid = await store.verifySession();
     // verifySession() returns false for a valid teacher with no classroom
@@ -107,7 +111,12 @@ router.beforeEach(async (to) => {
       };
     }
     return true;
-  } catch {
+  } catch (error) {
+    if (keepActivity && store.isAuthenticated && error instanceof Error &&
+        "isAxiosError" in error && !("response" in error && error.response)) {
+      window.dispatchEvent(new Event("ppdk:connection-error"));
+      return false;
+    }
     // 401/403 is cleared and redirected by the axios interceptor. For any
     // other failure, fail closed and let the teacher sign in again.
     store.clearSession();

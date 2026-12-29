@@ -350,7 +350,7 @@
 .garden .track .lit {
   background: var(--accent);
 }
-.garden .picture {
+.garden .play .picture {
   font-size: clamp(38px, 6vw, 68px);
   margin: 0.5em 0;
   font-weight: 900;
@@ -362,10 +362,10 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.garden.contrast .picture {
+.garden.contrast .play .picture {
   background: var(--mint);
 }
-.garden .picture.long {
+.garden .play .picture.long {
   font-size: clamp(28px, 4vw, 46px);
 }
 .garden .choices {
@@ -579,7 +579,7 @@
   .garden .new-badge {
     gap: 0.4em;
   }
-  .garden .picture {
+  .garden .play .picture {
     font-size: clamp(26px, 8vw, 38px);
   }
 }

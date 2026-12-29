@@ -53,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import { useActivityClock } from "../child/useActivityClock";
 import { computed, nextTick, ref } from "vue";
 import { RouterLink } from "vue-router";
 import {
@@ -79,7 +80,7 @@ const result = ref<ActivityResult>();
 const saving = ref(false);
 const saved = ref(false);
 const error = ref("");
-let startedAt = performance.now();
+const clock = useActivityClock();
 let completionId = newCompletionId();
 
 async function choose(choice: number) {
@@ -105,7 +106,7 @@ async function advance() {
     activity_id: "member4-practice-counting",
     category: "mathematics",
     score: Math.round(correct.value / questions.length * 100),
-    duration_seconds: Math.min(86400, Math.floor((performance.now() - startedAt) / 1000)),
+    duration_seconds: clock.seconds(),
     completed_at: new Date().toISOString(),
   };
   const delivery = save();
@@ -135,7 +136,7 @@ async function save() {
 async function restart() {
   if (!saved.value) return;
   completionId = newCompletionId();
-  startedAt = performance.now();
+  clock.restart();
   index.value = 0;
   correct.value = 0;
   answer.value = null;

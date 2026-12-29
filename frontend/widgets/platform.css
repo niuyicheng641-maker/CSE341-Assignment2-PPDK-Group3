@@ -33,6 +33,7 @@ body { margin: 0; }
 }
 
 .learner-display {
+  min-height:calc(100dvh - 78px);
   font-size: max(1rem, var(--learner-font, 1.125rem));
 }
 

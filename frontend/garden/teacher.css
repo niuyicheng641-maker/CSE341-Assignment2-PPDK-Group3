@@ -98,7 +98,7 @@
   margin-bottom: 0.42em;
 }
 .welcome .field input {
-  border: 1.5px solid #9eb6ad;
+  border: 1.5px solid #597e71;
   border-radius: 15px;
   color: #153e3c;
   padding: 0.82em 1em;
@@ -268,4 +268,23 @@
   .welcome .info-panel {
     padding: 12px;
   }
+}
+
+/* The title occupies the open sky in the portrait illustration. */
+.welcome-art { position:relative; background:#ade2ff; isolation:isolate }
+.welcome-art img { position:absolute; inset:auto 0 0; width:100%; margin:0; z-index:-1 }
+@media (min-width:881px) {
+  .welcome-art { aspect-ratio:1; min-height:100%; width:100%; align-self:stretch }
+  .welcome .intro { padding:6% 0 0 }
+  .welcome .intro h1 { font-size:clamp(46px,5.55vw,68px); margin:10px 0 }
+}
+@media (max-width:880px) {
+  .welcome-art img { width:clamp(192px,52%,295px); left:auto; right:-4%; bottom:-13%; mask-image:linear-gradient(90deg, transparent, black 28%) }
+  .welcome .intro { padding:18px }
+  .welcome .intro h1 { font-size:clamp(29px,7vw,44px) }
+}
+@media (max-width:420px) {
+  .welcome-art img { right:-14%; bottom:0 }
+  .welcome .page-card { padding:20px 14px }
+  .welcome .page-card h1 { font-size:1.55em }
 }

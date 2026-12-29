@@ -2,6 +2,9 @@
 import { computed, ref, nextTick, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
 import { useLoginStore } from "../loginPages";
+import { useActivityClock } from "../child/useActivityClock";
+import { quietMode } from "../child/support";
+import Picture from "../child/Picture.vue";
 import Icon from "../garden/Icon.vue";
 import { badge, difficulty, group, image, tile } from "../garden/collection";
 import Result from "../rewardPages/Result.vue";
@@ -27,6 +30,7 @@ const level = ref(1),
   shelf = ref(false),
   reduced = ref(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const done = ref<string[]>([]);
+const artwork = ["flower", "book", "count", "shapes", "speak", "wash", "friends", "letters"];
 const levels = ["Start", "Practise", "Challenge"];
 const visible = computed(() =>
   exercises.value.filter((e) => difficulty(e.code) === level.value),
@@ -76,7 +80,6 @@ const estimate = computed(
     Number(score.value * 2 >= answers.value.length) +
     Number(score.value === answers.value.length),
 );
-import { quietMode } from "../child/support";
 const muted = quietMode,
   contrast = ref(!!prefs?.high_contrast);
 const loading = ref(false),
@@ -84,13 +87,7 @@ const loading = ref(false),
   syncing = ref(false),
   count = ref(pending(learner).length),
   volatile = ref(false);
-let started = 0;
-let pausedAt = 0;
-function pauseClock() { pausedAt = Date.now(); }
-function resumeClock() {
-  if (started && pausedAt) started += Date.now() - pausedAt;
-  pausedAt = 0;
-}
+const clock = useActivityClock();
 let key = "",
   alive = true,
   audio: AudioContext | undefined;
@@ -102,11 +99,18 @@ function speak(text: string) {
   msg.rate = 0.55 + (prefs?.speech_rate ?? 4) * 0.09;
   speechSynthesis.speak(msg);
 }
+function prepareAudio() {
+  if (muted.value || !window.AudioContext) return;
+  try {
+    audio ??= new AudioContext({ latencyHint: "interactive" });
+    void audio.resume().catch(() => {});
+  } catch { /* Keep all visual cues available on devices without audio. */ }
+}
 function tone(ok: boolean) {
   if (muted.value || !window.AudioContext) return;
   try {
-    audio ??= new AudioContext();
-    void audio.resume();
+    if (!audio) prepareAudio();
+    if (!audio) return;
     const o = audio.createOscillator(),
       g = audio.createGain(),
       t = audio.currentTime;
@@ -122,7 +126,7 @@ function tone(ok: boolean) {
   }
 }
 function quiet(value: boolean) {
-  if (!value) void audio?.resume();
+  if (!value && current.value) prepareAudio();
   if (value) {
     window.speechSynthesis?.cancel();
     void audio?.suspend();
@@ -212,15 +216,11 @@ function internet() {
 onMounted(() => {
   void load();
   window.addEventListener("online", internet);
-  window.addEventListener("ppdk:pause", pauseClock);
-  window.addEventListener("ppdk:resume", resumeClock);
   window.addEventListener("ppdk:quiet", quietEvent);
 });
 onUnmounted(() => {
   alive = false;
   window.removeEventListener("online", internet);
-  window.removeEventListener("ppdk:pause", pauseClock);
-  window.removeEventListener("ppdk:resume", resumeClock);
   window.removeEventListener("ppdk:quiet", quietEvent);
   window.speechSynthesis?.cancel();
   void audio?.close();
@@ -236,9 +236,10 @@ function start(ex: Exercise) {
   index.value = 0;
   chosen.value = undefined;
   answers.value = ex.steps.map(() => []);
-  started = Date.now();
+  clock.restart();
   key = newId();
   speak(ex.steps[0].prompt);
+  requestAnimationFrame(() => { if (alive && current.value === ex) prepareAudio(); });
 }
 function home() {
   window.speechSynthesis?.cancel();
@@ -273,7 +274,7 @@ function next() {
   announcePage();
   speak("Well done! You finished!");
   const durable = queue({
-    duration_seconds: Math.min(86400, Math.max(0, Math.round((Date.now() - started) / 1000))),
+    duration_seconds: clock.seconds(),
     attempt_id: key,
     learner_id: learner,
     activity_id: current.value.code,
@@ -299,7 +300,7 @@ function next() {
           <img src="../garden/art/sprout.svg" alt="" />Learning Garden
         </div>
         <div class="tools">
-          <strong class="bank" aria-label="Saved stars" title="Saved stars"
+          <strong class="bank" title="Saved stars"
             ><img src="../garden/art/star.svg" alt="Stars" />{{ stars }}</strong
           >
           <button
@@ -339,7 +340,7 @@ function next() {
             <h1>Hello, {{ login.activeLearner?.display_name }}!</h1>
             <p>What would you like to learn today?</p>
           </div>
-          <img alt="" src="../garden/art/meadow.svg" />
+          <Picture name="flower" class="garden-host" />
         </div>
         <div class="toolbar">
           <div role="group" aria-label="Difficulty" class="levels">
@@ -366,10 +367,10 @@ function next() {
             @click="start(ex)"
           >
             <span class="illustration"
-              ><img :src="image(ex.code)" alt="" /><span
+              ><Picture class="lesson-art" :name="artwork[tile(ex.code)] ?? 'flower'" /><span
                 v-if="done.includes(ex.code)"
                 class="tick"
-                aria-label="Completed"
+                role="img" aria-label="Completed"
                 ><Icon name="check" /></span
             ></span>
             <span class="cardtext"
@@ -381,7 +382,7 @@ function next() {
           </button>
           <button class="trophy" @click="showShelf" data-art="8">
             <span class="illustration"
-              ><img src="../garden/art/8.svg" alt=""
+              ><Picture class="lesson-art" name="trophy"
             /></span>
             <span class="cardtext"
               ><span
@@ -403,7 +404,7 @@ function next() {
             :data-art="tile(ex.code)"
             :class="{ won: earned.has(ex.code) }"
           >
-            <img :src="image(ex.code)" alt="" />
+            <Picture class="lesson-art" :name="artwork[tile(ex.code)] ?? 'flower'" />
             <h2>{{ badge(ex) }}</h2>
             <span v-if="earned.has(ex.code)" class="earned"
               ><Icon name="check" /> Earned</span
@@ -411,7 +412,7 @@ function next() {
             <button v-else @click="start(ex)">{{ ex.title }} →</button>
           </article>
           <article :class="{ won: fullGarden }" data-art="8">
-            <img src="../garden/art/8.svg" alt="" />
+            <Picture class="lesson-art" name="trophy" />
             <h2>Garden Champion</h2>
             <span v-if="fullGarden" class="earned"
               ><Icon name="check" /> Earned</span
@@ -499,3 +500,11 @@ function next() {
     </div>
   </main>
 </template>
+
+<style scoped>
+.hero .garden-host { width:clamp(75px,11vw,118px); margin-left:auto; margin-right:5% }
+.garden .hero { min-height:0; padding-block:.5em }
+@media(max-width:570px) { .hero .garden-host { display:none } .garden .hero > div { max-width:100% } }
+.illustration .lesson-art { position:absolute; height:98% }
+article .lesson-art { width:min(100%,120px) }
+</style>

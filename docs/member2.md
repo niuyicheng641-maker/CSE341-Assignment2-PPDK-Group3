@@ -1,4 +1,4 @@
-﻿# Member 2 · Child interface and system integration
+# Member 2 · Child interface and system integration
 
 ## Run locally
 
@@ -20,10 +20,10 @@ Open http://127.0.0.1:8046/login. The fictional teacher account is `teacher1` wi
 
 ## Demonstration · about 90 seconds
 
-1. Sign in as the teacher. Open an authorised classroom session. Tap Aiman's picture. The server changes the teacher session to a learner session. Point out the four large choices and the saved display preferences.
+1. Sign in as the teacher. Open an authorised classroom session. Tap Siti for the standard theme or Aiman for high contrast. The server changes the teacher session to a learner session. Point out the four large choices and the saved display preferences.
 2. Press **Talk**. Choose **Help** and **Repeat**. Show the message to the teacher. If speech is enabled and a voice is available the browser also speaks it. Turn **Quiet** on and repeat. Messages remain visible. These requests never enter the grading API.
 3. Choose **Play & learn**, then the first Mathematics activity. Answer the first question. Press **Break**. The modal blocks accidental answers, silences prompts and shows a one-minute countdown. Press **I'm ready** to return early. The answer stays selected. The timer never forces a return.
-4. Finish the activity. Show stars and go to **Home → My progress**. Sign in as teacher again and open **Teacher dashboard** to check the same learner's report.
+4. Finish the activity. Show stars and go to **Home → My progress**. Open Home, then Teacher tools, and sign in as teacher again and open **Teacher dashboard** to check the same learner's report.
 
 ## Why the parts fit together
 
@@ -34,7 +34,7 @@ Open http://127.0.0.1:8046/login. The fictional teacher account is `teacher1` wi
 | Reliable reporting | Django grades answers and creates reward and progress rows in one transaction. The attempt UUID prevents duplicate credit on retry. | Integration test sends the same result twice and checks one record in both reports. |
 | Access control | Vue checks session and role before navigation. Django verifies the active learner independently. | Backend authentication and scope tests |
 
-Member 3 supplied login, roles and learner preferences. Member 1 supplied the Garden activities, reward logic and artwork. Member 4 supplied progress storage, counting, offline queue and teacher reports. Member 2 connected the routes and migrations, adapted avatar entry, added the child home and support tools, and connected graded results to reports.
+Member 3 supplied login, roles and learner preferences. Member 1 supplied the Garden activities, reward logic and original artwork. Member 2 added the new illustration set and simplified learner progress view. Member 4 supplied progress storage, counting, offline queue and teacher reports. Member 2 connected the routes and migrations, adapted avatar entry, added the child home and support tools, and connected graded results to reports.
 
 Garden time is elapsed seconds excluding explicit breaks. Scores are converted from first-try correct answers to percentages. Existing historical attempts are not backfilled. Offline support applies to loaded activities. Login and fresh route verification need a connection. AAC shows requests locally without sending messages.
 
@@ -51,3 +51,35 @@ npm --prefix frontend run test:member4
 ```
 
 The browser check covers avatar selection, home and toolbar targets at 320, 390, 768 and 1024 CSS pixels, keyboard access, AAC messages, quiet mode, a ticking break timer, answer retention, rewards, learner progress, counting and teacher dashboard access. It checks a 44 × 44 CSS pixel minimum on selected controls. These automated checks do not establish usability with children or verify speech quality on classroom devices.
+
+## Quality evidence for the presentation
+
+The [recorded measurements](member2/quality.json) came from a local Chrome run using fictional data. The timings describe one device and ten interactions with the first Mathematics question.
+
+| Attribute | What to show | Observed result |
+| --- | --- | --- |
+| Usability | Select a [learner picture](member2/avatars.png) and compare [phone](member2/phone.png) with [tablet](member2/tablet.png). | Four large destinations, consistent picture and name, and teacher controls tucked under Teacher tools. The selected controls passed the 44 CSS pixel minimum in both dimensions. |
+| Accessibility | Compare the [standard board](member2/tablet-talk.png) with [high contrast](member2/aac.png). Use Enter and Escape, then ask for Help in Quiet mode. | The message stays visible with sound off. Escape returns focus to Talk. The browser tests also check the layout at 28 px. |
+| Reliability | Open [Count together](member2/activities.png), disconnect, try Home and use Talk, then finish offline. Reconnect. | The exercise remained open. One pending attempt became one matching [progress](member2/progress.png) record, with zero pending after sync. One question required a retry, giving 2/3 first-try answers and 67%. |
+| Performance | Prepare the audio context when an exercise starts. Measure the answer event through to the selected state at the next animation frame and to the oscillator start call. | Median 8.45 ms and maximum 10.6 ms to the frame callback. Median 0.3 ms and maximum 3 ms to audio scheduling. These are browser timings. Screen presentation and physical speaker latency require separate measurement. |
+| Extensibility | Open the backend test named test_extension in test_learning.py. | A new exercise saved with a distinct code and the original both returned rewards using the same API. The catalogue has a fallback picture for unfamiliar activity codes. |
+| Security and integrity | Show test_scope and test_progress_bridge. | A different learner ID and a teacher submission were denied. Replaying a valid completion produced one record across learner and teacher reports. |
+
+The automated scan used axe-core 4.14.1 with WCAG 2.0 and 2.1 A and AA tags on seven screens. It reported zero violations. The scan flagged contrast for manual review on the login and avatar screens. At 1024 ? 768, sampled sky colors gave 5.08 to 1 for the small welcome text and 3.96 to 1 for the large bold green title. The dark avatar name against the pale blue tile was 9.06 to 1. These are spot checks. These results are limited to the screens and states tested. They do not certify conformance or replace testing with learners.
+
+### Design decisions
+
+[W3C cognitive accessibility guidance](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o1p07-icons-used/) informed the pairing of clear pictures with labels. [ASHA's AAC practice portal](https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/) describes the importance of symbol size, display organization and individual needs. The board preserves the same reading order across screen sizes. The layout changes from three to two columns on narrow screens. The six requests are prototype choices for review with teachers and learners. The pictures are custom AI-generated illustrations, not a standardized clinical symbol library.
+
+The child view shows completed activities and practice counts. Open **View detailed results** to see score, time and records. Use **Home → Teacher tools → Teacher sign in** to return to teacher mode.
+
+### Repeat the offline, timing and accessibility checks
+
+With the local server running, use the following from the repository root. axe-core is a test dependency only. The test writes screenshots and measurements and adds one fictional result.
+
+```powershell
+npm install --no-save --no-package-lock --ignore-scripts axe-core@4.14.1
+.\.venv\Scripts\python scripts/check_quality.py
+```
+
+The test uses a fresh browser context, the Aiman fixture and the default exercise answers. The 28 px check simulates enlarged home text by setting the learner font variable in the test browser. A new run will give different timings. For a classroom trial, ask the learner to find their picture, request help and resume a break. Observe whether assistance is needed. Record only actual observations and avoid collecting identifying information.

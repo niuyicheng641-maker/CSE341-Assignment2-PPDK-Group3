@@ -1,0 +1,83 @@
+{
+  "chrome": "159.0.8154.113",
+  "screens": {
+    "login": {
+      "passes": 16,
+      "manualReview": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "avatars": {
+      "passes": 19,
+      "manualReview": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "home": {
+      "passes": 19,
+      "manualReview": [],
+      "violations": []
+    },
+    "communication": {
+      "passes": 15,
+      "manualReview": [],
+      "violations": []
+    },
+    "break": {
+      "passes": 16,
+      "manualReview": [],
+      "violations": []
+    },
+    "exercise": {
+      "passes": 19,
+      "manualReview": [],
+      "violations": []
+    },
+    "progress": {
+      "passes": 21,
+      "manualReview": [],
+      "violations": []
+    }
+  },
+  "axe": "4.14.1",
+  "frameMs": {
+    "samples": [
+      8.9,
+      8.1,
+      7.7,
+      8.7,
+      5.6,
+      9.4,
+      10.6,
+      9.5,
+      8.2,
+      7.4
+    ],
+    "median": 8.45,
+    "max": 10.6
+  },
+  "scheduleMs": {
+    "samples": [
+      3,
+      0.2,
+      0.4,
+      0.3,
+      0.4,
+      0.3,
+      0.3,
+      0.4,
+      0.3,
+      0.3
+    ],
+    "median": 0.3,
+    "max": 3
+  },
+  "offline": {
+    "queued": 1,
+    "pendingAfterReconnect": 0,
+    "matchingResults": 1,
+    "score": 67
+  }
+}

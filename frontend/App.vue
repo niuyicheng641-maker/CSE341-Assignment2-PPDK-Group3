@@ -8,7 +8,7 @@
       <div class="welcome-layout">
         <section class="welcome-art" aria-hidden="true">
           <div class="intro"><div class="eyebrow">Welcome to</div><h1>Learning <em>Garden</em></h1></div>
-          <img src="./garden/art/meadow.svg" alt="">
+          <img src="./child/welcome.png" alt="">
         </section>
         <RouterView v-slot="{ Component }"><component :is="Component" id="main-content" tabindex="-1" /></RouterView>
       </div>
@@ -19,7 +19,7 @@
     :class="{ 'learner-display': preferences, 'high-contrast': preferences?.high_contrast }"
     :style="preferences ? { '--learner-font': `${preferences.font_size / 16}rem` } : undefined"
   >
-    <header class="app-header">
+    <header v-if="!preferences" class="app-header">
       <p class="app-title">PPDK Digital Learning Platform</p>
     </header>
     <RouterView v-slot="{ Component }">
@@ -39,12 +39,12 @@ import { useLoginStore } from "./loginPages";
 const route = useRoute();
 const store = useLoginStore();
 const preferences = computed(() =>
-  store.role === "child" && route.meta.requiredRole === "child" ? store.preferences : null,
+  store.role === "child" && (route.meta.requiredRole === "child" || route.name === "avatar-selection") ? store.preferences : null,
 );
 
 function focusMain() {
   const main = document.getElementById("main-content") ?? document.querySelector<HTMLElement>("main.garden");
-  if (main) { main.tabIndex = -1; main.focus(); }
+  if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); }
 }
 
 watch(
@@ -52,7 +52,7 @@ watch(
   ([path], [previousPath, previousName]) => {
     if (previousName && path !== previousPath) {
       window.scrollTo(0, 0);
-      if (path === "/home") document.querySelector<HTMLElement>(".child-home h1")?.focus();
+      if (path === "/home") document.querySelector<HTMLElement>(".child-home h1")?.focus({ preventScroll: true });
       else focusMain();
     }
   },

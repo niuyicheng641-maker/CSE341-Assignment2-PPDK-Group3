@@ -1,6 +1,6 @@
 <template>
   <main class="page-card">
-    <h1>Choose your picture</h1>
+    <h1>{{ store.role === 'teacher' ? 'Choose your picture' : 'My picture' }}</h1>
 
     <template v-if="store.role === 'teacher'">
       <p class="hint">
@@ -8,16 +8,6 @@
       </p>
 
       <section class="info-panel" aria-live="polite">
-        <p>
-          <strong>Signed in as:</strong> {{ teacherName }}
-        </p>
-        <p v-if="store.classroomSession">
-          <strong>Classroom session:</strong> open
-          <span v-if="store.classroomSession.opened_at">
-            ({{ formatTime(store.classroomSession.opened_at) }})
-          </span>
-        </p>
-
         <p v-if="store.error" class="alert alert-error" role="alert">
           {{ store.error }}
         </p>
@@ -32,7 +22,8 @@
             :aria-label="`Select ${learner.display_name}`"
             @click="chooseLearner(learner.id)"
           >
-            <span class="avatar-icon" aria-hidden="true">{{
+            <Picture v-if="hasPortrait(learner.avatar_key)" class="portrait" :name="learner.avatar_key" />
+            <span v-else class="avatar-icon" aria-hidden="true">{{
               avatarIcon(learner.avatar_key)
             }}</span>
             <span class="avatar-name">{{ learner.display_name }}</span>
@@ -44,6 +35,17 @@
               ? "Loading learners..."
               : "No learners are assigned to this teacher."
           }}
+        </p>
+
+        <details><summary>Teacher tools</summary>
+        <p>
+          <strong>Signed in as:</strong> {{ teacherName }}
+        </p>
+        <p v-if="store.classroomSession">
+          <strong>Classroom session:</strong> open
+          <span v-if="store.classroomSession.opened_at">
+            ({{ formatTime(store.classroomSession.opened_at) }})
+          </span>
         </p>
 
         <div class="actions-row">
@@ -64,6 +66,7 @@
             Sign out
           </button>
         </div>
+        </details>
       </section>
     </template>
 
@@ -74,7 +77,8 @@
     >
       <section class="info-panel" aria-live="polite">
         <div class="learner-heading">
-          <span class="avatar-icon avatar-icon-large" aria-hidden="true">{{
+          <Picture v-if="hasPortrait(store.activeLearner.avatar_key)" class="portrait" :name="store.activeLearner.avatar_key" />
+          <span v-else class="avatar-icon avatar-icon-large" aria-hidden="true">{{
             avatarIcon(store.activeLearner.avatar_key)
           }}</span>
           <h2>{{ store.activeLearner.display_name }}</h2>
@@ -137,25 +141,14 @@
  * before entering; the backend also checks every request.
  */
 import { computed, onMounted } from "vue";
+import Picture from "../../child/Picture.vue";
+import { avatarIcon, hasPortrait } from "../../child/avatar";
 import { useRouter } from "vue-router";
 
 import { useLoginStore } from "../stores/login";
 
 const router = useRouter();
 const store = useLoginStore();
-
-const AVATAR_ICONS: Record<string, string> = {
-  lion: "🦁",
-  panda: "🐼",
-  fox: "🦊",
-  owl: "🦉",
-  tiger: "🐯",
-  elephant: "🐘",
-  bear: "🐻",
-  rabbit: "🐰",
-  cat: "🐱",
-  dog: "🐶",
-};
 
 const teacherName = computed(() => {
   const teacher = store.teacher;
@@ -165,10 +158,6 @@ const teacherName = computed(() => {
   const fullName = `${teacher.first_name} ${teacher.last_name}`.trim();
   return fullName || teacher.username;
 });
-
-function avatarIcon(avatarKey: string): string {
-  return AVATAR_ICONS[avatarKey.toLowerCase()] ?? "🙂";
-}
 
 function formatTime(value: string): string {
   const date = new Date(value);
@@ -221,3 +210,12 @@ async function teacherSignIn(): Promise<void> {
   await router.replace({ name: "teacher-login" });
 }
 </script>
+
+<style scoped>
+.portrait { width:min(100%,112px) }
+.learner-heading .portrait { width:110px }
+summary { cursor:pointer; padding:12px 0; min-height:48px; text-align:center; font-weight:800 }
+summary:focus-visible { outline:3px solid #115c46 }
+.welcome .avatar-button { align-items:center; justify-content:center; min-height:135px; border:2px solid #648377 }
+.welcome .avatar-button:focus-visible { outline-color:#0b4839 }
+</style>
