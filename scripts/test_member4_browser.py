@@ -28,7 +28,7 @@ with sync_playwright() as p:
 
     def login():
         page.get_by_label("Username").fill("teacher1")
-        page.get_by_label("Password").fill("Teach@12345")
+        page.get_by_label("Password", exact=True).fill("Teach@12345")
         page.get_by_role("button",name="Sign in",exact=True).click()
         expect(page.get_by_text("Signed in as",exact=False)).to_be_visible(timeout=15000)
     def open_offline_demo():

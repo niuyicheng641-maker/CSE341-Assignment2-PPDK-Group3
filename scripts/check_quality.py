@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     page.fill("#username", "teacher1")
     page.fill("#password", "Teach@12345")
     button("Sign in").click()
-    page.locator("button").filter(has_text="classroom session").first.click()
+    page.locator("button.continue").click()
     button("Select Aiman").wait_for()
     page.mouse.move(0,0)
     audit("avatars")

@@ -18,12 +18,23 @@ Set-Location ..
 
 Open http://127.0.0.1:8046/login. The fictional teacher account is `teacher1` with password `Teach@12345`. Keep this demo on localhost. Rebuild after changing Vue files.
 
+## Finding the child screens
+
+A green **Signed in as Cikgu Aisyah** message means the demo login succeeded. The [classroom screen](member2/signed-in.png) stays on the same URL so the teacher can decide what to do next.
+
+- **Enter avatar selection** opens the learner pictures when a session is already active.
+- **Open authorised classroom session** appears when no classroom is active. It opens the session and takes you to the same pictures.
+- **Teacher dashboard** shows progress and display settings.
+- **Restart classroom** replaces an active session and signs existing learners out. Skip this when entering an existing classroom.
+
+Select Siti for the [colourful home](member2/tablet.png) or Aiman for the [high contrast home](member2/home.png).
+
 ## Demonstration · about 90 seconds
 
-1. Sign in as the teacher. Open an authorised classroom session. Tap Siti for the standard theme or Aiman for high contrast. The server changes the teacher session to a learner session. Point out the four large choices and the saved display preferences.
+1. Sign in and use the first green classroom button. Tap Siti for the standard theme or Aiman for high contrast. The server changes the teacher session to a learner session. Point out the four large choices and the saved display preferences.
 2. Press **Talk**. Choose **Help** and **Repeat**. Show the message to the teacher. If speech is enabled and a voice is available the browser also speaks it. Turn **Quiet** on and repeat. Messages remain visible. These requests never enter the grading API.
 3. Choose **Play & learn**, then the first Mathematics activity. Answer the first question. Press **Break**. The modal blocks accidental answers, silences prompts and shows a one-minute countdown. Press **I'm ready** to return early. The answer stays selected. The timer never forces a return.
-4. Finish the activity. Show stars and go to **Home → My progress**. Open Home, then Teacher tools, and sign in as teacher again and open **Teacher dashboard** to check the same learner's report.
+4. Finish the activity. Show stars and go to **Home → My progress**. Return through **Home → Teacher tools → Teacher sign in**. Open **Teacher dashboard** and check the same learner’s report.
 
 ## Why the parts fit together
 
@@ -47,6 +58,7 @@ Run these in a second PowerShell window from the repository root. Browser testin
 .\.venv\Scripts\python backend/manage.py makemigrations --check --dry-run
 npm --prefix frontend run test:member4
 .\.venv\Scripts\python -m pip install playwright
+.\.venv\Scripts\python scripts/test_sign_in.py
 .\.venv\Scripts\python scripts/test_member2_browser.py
 ```
 
@@ -61,7 +73,7 @@ The [recorded measurements](member2/quality.json) came from a local Chrome run u
 | Usability | Select a [learner picture](member2/avatars.png) and compare [phone](member2/phone.png) with [tablet](member2/tablet.png). | Four large destinations, consistent picture and name, and teacher controls tucked under Teacher tools. The selected controls passed the 44 CSS pixel minimum in both dimensions. |
 | Accessibility | Compare the [standard board](member2/tablet-talk.png) with [high contrast](member2/aac.png). Use Enter and Escape, then ask for Help in Quiet mode. | The message stays visible with sound off. Escape returns focus to Talk. The browser tests also check the layout at 28 px. |
 | Reliability | Open [Count together](member2/activities.png), disconnect, try Home and use Talk, then finish offline. Reconnect. | The exercise remained open. One pending attempt became one matching [progress](member2/progress.png) record, with zero pending after sync. One question required a retry, giving 2/3 first-try answers and 67%. |
-| Performance | Prepare the audio context when an exercise starts. Measure the answer event through to the selected state at the next animation frame and to the oscillator start call. | Median 8.45 ms and maximum 10.6 ms to the frame callback. Median 0.3 ms and maximum 3 ms to audio scheduling. These are browser timings. Screen presentation and physical speaker latency require separate measurement. |
+| Performance | Prepare the audio context when an exercise starts. Measure the answer event through to the selected state at the next animation frame and to the oscillator start call. | Median 5.35 ms and maximum 14.8 ms to the frame callback. Median 0.4 ms and maximum 12.2 ms to audio scheduling. These are browser timings. Screen presentation and physical speaker latency require separate measurement. |
 | Extensibility | Open the backend test named test_extension in test_learning.py. | A new exercise saved with a distinct code and the original both returned rewards using the same API. The catalogue has a fallback picture for unfamiliar activity codes. |
 | Security and integrity | Show test_scope and test_progress_bridge. | A different learner ID and a teacher submission were denied. Replaying a valid completion produced one record across learner and teacher reports. |
 

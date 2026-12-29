@@ -87,9 +87,6 @@
   padding: 0;
   margin-top: 2em;
 }
-.welcome .auth-form h2 {
-  display: none;
-}
 .welcome .field {
   margin-bottom: 1.35em;
 }
@@ -190,20 +187,6 @@
 }
 .welcome .preferences-list > div {
   border-radius: 12px;
-}
-.welcome .page-card:has(.status) .auth-form:not(:has(.alert)),
-.welcome .page-card:has(.status) > .hint {
-  display: none;
-}
-.welcome
-  .page-card:has(.status)
-  .actions-row
-  button:nth-last-child(2):first-child {
-  color: white;
-  background: #106b55;
-}
-.welcome .page-card:has(.status) .actions-row button:first-child {
-  flex-basis: 100%;
 }
 @media (max-width: 880px) {
   .welcome {
