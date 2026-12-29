@@ -15,10 +15,14 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: "/activities",
-      name: "activities",
+      path: "/home", name: "home",
+      component: () => import("../child/Home.vue"),
+      meta: { requiredRole: "child", requiresClassroomSession: true },
+    },
+    {
+      path: "/activities", name: "activities",
       component: () => import("../activityPages/Activities.vue"),
-      meta: { requiresClassroomSession: true },
+      meta: { requiredRole: "child", requiresClassroomSession: true },
     },
     {
       path: "/",
@@ -37,6 +41,37 @@ const router = createRouter({
       component: () => import("../loginPages/views/AvatarSelectionView.vue"),
       meta: { requiresClassroomSession: true },
     },
+    // Member 4 routes. Teacher reports do not require an open classroom session.
+    {
+      path: "/dashboard",
+      name: "member4-dashboard",
+      component: () => import("../dashboardPages/views/TeacherDashboardView.vue"),
+      meta: { requiredRole: "teacher" },
+    },
+    {
+      path: "/dashboard/learner/:learnerId",
+      name: "member4-report",
+      component: () => import("../dashboardPages/views/LearnerReportView.vue"),
+      meta: { requiredRole: "teacher" },
+    },
+    {
+      path: "/progress/me",
+      name: "member4-progress",
+      component: () => import("../progressPages/views/ChildProgressView.vue"),
+      meta: { requiredRole: "child", requiresClassroomSession: true },
+    },
+    {
+      path: "/activities/counting",
+      name: "counting-practice",
+      component: () => import("../activityPages/CountingActivityView.vue"),
+      meta: { requiredRole: "child", requiresClassroomSession: true },
+    },
+    {
+      path: "/progress/demo",
+      name: "member4-demo",
+      component: () => import("../progressPages/views/ProgressDemoView.vue"),
+      meta: { requiredRole: "child", requiresClassroomSession: true },
+    },
     {
       path: "/:pathMatch(.*)*",
       redirect: "/login",
@@ -45,7 +80,7 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-  if (!to.meta.requiresClassroomSession) {
+  if (!to.meta.requiresClassroomSession && !to.meta.requiredRole) {
     return true;
   }
 
@@ -60,9 +95,12 @@ router.beforeEach(async (to) => {
 
   try {
     const sessionValid = await store.verifySession();
-    if (sessionValid && to.name === "activities" && store.role !== "child")
-      return { name: "avatar-selection" };
-    if (!sessionValid) {
+    // verifySession() returns false for a valid teacher with no classroom
+    // session; that teacher is still allowed to view their reports.
+    if (to.meta.requiredRole && store.role !== to.meta.requiredRole) {
+      return { name: "teacher-login", query: { reason: "not_authorized" } };
+    }
+    if (to.meta.requiresClassroomSession && !sessionValid) {
       return {
         name: "teacher-login",
         query: { reason: "classroom_session_required" },

@@ -3,7 +3,7 @@
 Paths match Assignment 2's API list. No trailing slash is expected by the
 frontend and documentation; cache-busted frontend builds use these exact paths.
 """
-from django.urls import path
+from django.urls import include, path
 
 from .auth_controller import (
     CloseClassroomSessionView,
@@ -21,6 +21,7 @@ from .learner_controller import (
 )
 
 urlpatterns = [
+    path("", include("routes_controller.member4_urls")),  # Member 4
     path(
         "auth/teacher-login",
         TeacherLoginView.as_view(),

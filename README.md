@@ -1,3 +1,12 @@
+# PPDK Learning Garden · Group 3
+
+**Integrated prototype · Member 2 branch**
+Start with the [setup, demonstration and test guide](docs/member2.md).
+This branch combines [learning and rewards](README-Member1.md), child navigation and communication, teacher and learner sessions, and [progress and reports](docs/member4-readme.md). Use a fresh demo database with both fixtures. The individual module notes below describe earlier snapshots.
+
+---
+
+
 # PPDK Digital Learning Platform — User Login Module
 
 **CSE341 Assignment 2 · Member 3 individual submission**

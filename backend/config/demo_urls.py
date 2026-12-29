@@ -15,5 +15,6 @@ def shell(request):
 
 
 urlpatterns = [*api_routes,
+    re_path(r'^(?P<path>member4-sw\.js)$', serve, {'document_root': root}),
     re_path(r'^assets/(?P<path>.+)$', serve, {'document_root': root / 'assets'}),
-    re_path(r'^(?:login|avatars|activities)?/?$', shell)]
+    re_path(r'^(?:login|avatars|home|activities(?:/counting)?|progress/(?:me|demo)|dashboard(?:/learner/[0-9]+)?)?/?$', shell)]

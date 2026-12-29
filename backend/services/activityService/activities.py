@@ -32,7 +32,7 @@ def grade(steps, answers):
 
 
 @transaction.atomic
-def complete(principal, attempt_id, activity_id, answers, learner_id):
+def complete(principal, attempt_id, activity_id, answers, learner_id, duration_seconds=0):
     learner = child(principal)
     if learner != learner_id:
         raise PermissionDenied()
@@ -46,6 +46,8 @@ def complete(principal, attempt_id, activity_id, answers, learner_id):
     if attempt.learner_id != learner or attempt.activity_id != activity_id or attempt.answers != answers:
         raise ValidationError("Attempt ID already used.")
     stars = allocate(attempt)
+    if created:
+        learning.record_progress(attempt, duration_seconds)
     return dict(attempt_id=str(attempt.pk), learner_id=learner, activity_id=activity_id,
                 category=exercise.category, status="completed", score=score,
                 steps_completed=attempt.total, total=attempt.total, stars=stars,

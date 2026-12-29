@@ -31,3 +31,16 @@ def history(learner, offset, limit):
 def completed_codes(learner):
     return list(Attempt.objects.filter(learner_id=learner).order_by("activity_id")
                 .values_list("activity_id", flat=True).distinct())
+
+
+def record_progress(attempt, duration_seconds):
+    """Write the graded result in the same transaction as its reward."""
+    from models.progress import Progress, CATEGORIES
+    categories = {label: code for code, label in CATEGORIES}
+    category = categories.get(attempt.activity.category, "cognitive")
+    Progress.objects.create(
+        completion_id=attempt.pk, learner_id=attempt.learner_id,
+        activity_id=attempt.activity_id, category=category,
+        score=round(100 * attempt.score / attempt.total),
+        completed_at=attempt.completed_at, duration_seconds=duration_seconds,
+    )

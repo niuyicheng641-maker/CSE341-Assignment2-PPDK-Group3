@@ -128,7 +128,6 @@
   box-shadow: 0 4px #094c40;
   margin: 4px 0;
 }
-.welcome .button[type="submit"]:after,
 .welcome .button[aria-label="open"]:after {
   content: "→";
   margin-left: 0.65em;

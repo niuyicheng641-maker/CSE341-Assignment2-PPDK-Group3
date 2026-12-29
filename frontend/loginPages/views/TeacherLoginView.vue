@@ -1,9 +1,8 @@
 <template>
-  <main class="page-card">
+  <main class="page-card sign-in-card">
     <h1>Teacher sign in</h1>
     <p class="hint">
-      Sign in with your teacher account. Learner avatars become available only after
-      a teacher opens an authorised classroom session.
+      Sign in to open a classroom session or view learner reports.
     </p>
 
     <p v-if="reasonMessage" class="alert alert-error" role="alert">
@@ -21,6 +20,7 @@
         <p v-else class="status">No classroom session is open.</p>
 
         <div class="actions-row">
+          <RouterLink class="button button-secondary" to="/dashboard">Teacher dashboard</RouterLink>
           <button
             v-if="store.hasActiveClassroomSession"
             type="button"
@@ -32,7 +32,7 @@
           </button>
           <button
             type="button"
-            class="button button-secondary"
+            :class="['button', { 'button-secondary': store.hasActiveClassroomSession }]"
             :disabled="store.loading"
             @click="openSession"
           >

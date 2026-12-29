@@ -1,11 +1,10 @@
 <template>
   <main class="page-card">
-    <h1>Learner avatar selection</h1>
+    <h1>Choose your picture</h1>
 
     <template v-if="store.role === 'teacher'">
       <p class="hint">
-        Choose a learner avatar. This page is available only inside an active
-        teacher-authorised classroom session.
+        Tap your picture to start.
       </p>
 
       <section class="info-panel" aria-live="polite">
@@ -81,7 +80,7 @@
           <h2>{{ store.activeLearner.display_name }}</h2>
         </div>
 
-        <RouterLink class="button" to="/activities">Start learning →</RouterLink>
+        <RouterLink class="button" to="/home">My garden →</RouterLink>
         <p class="hint">Saved interaction preferences for this learner.</p>
 
         <dl class="preferences-list">
@@ -200,9 +199,7 @@ onMounted(async () => {
 });
 
 async function chooseLearner(learnerId: number): Promise<void> {
-  await store.selectLearner(learnerId);
-  // On success the store switches to child mode and this same view renders
-  // only the selected learner's profile and preferences.
+  if (await store.selectLearner(learnerId)) await router.replace("/home");
 }
 
 async function closeSession(): Promise<void> {

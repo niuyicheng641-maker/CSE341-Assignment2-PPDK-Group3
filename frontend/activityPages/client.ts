@@ -14,6 +14,7 @@ export interface Submission {
   learner_id: number;
   attempt_id: string;
   activity_id: string;
+  duration_seconds?: number;
   answers: number[][];
 }
 export interface Receipt extends Omit<Submission, "answers"> {

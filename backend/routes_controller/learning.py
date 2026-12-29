@@ -7,6 +7,7 @@ from services.activityService import activities
 
 
 class Completion(serializers.Serializer):
+    duration_seconds = serializers.IntegerField(min_value=0, max_value=86400, default=0)
     attempt_id = serializers.UUIDField()
     activity_id = serializers.SlugField(max_length=50)
     learner_id = serializers.IntegerField(min_value=1)

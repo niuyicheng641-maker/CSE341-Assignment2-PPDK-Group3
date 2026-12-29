@@ -229,3 +229,7 @@ dist/
 .demo-env/
 .demo-ready
 frontend/PPDK-Garden-Preview.html
+# Shared frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/

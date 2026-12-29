@@ -76,13 +76,21 @@ const estimate = computed(
     Number(score.value * 2 >= answers.value.length) +
     Number(score.value === answers.value.length),
 );
-const muted = ref(prefs?.speech_enabled === false),
+import { quietMode } from "../child/support";
+const muted = quietMode,
   contrast = ref(!!prefs?.high_contrast);
 const loading = ref(false),
   error = ref(""),
   syncing = ref(false),
   count = ref(pending(learner).length),
   volatile = ref(false);
+let started = 0;
+let pausedAt = 0;
+function pauseClock() { pausedAt = Date.now(); }
+function resumeClock() {
+  if (started && pausedAt) started += Date.now() - pausedAt;
+  pausedAt = 0;
+}
 let key = "",
   alive = true,
   audio: AudioContext | undefined;
@@ -114,7 +122,7 @@ function tone(ok: boolean) {
   }
 }
 function quiet(value: boolean) {
-  muted.value = value;
+  if (!value) void audio?.resume();
   if (value) {
     window.speechSynthesis?.cancel();
     void audio?.suspend();
@@ -204,11 +212,15 @@ function internet() {
 onMounted(() => {
   void load();
   window.addEventListener("online", internet);
+  window.addEventListener("ppdk:pause", pauseClock);
+  window.addEventListener("ppdk:resume", resumeClock);
   window.addEventListener("ppdk:quiet", quietEvent);
 });
 onUnmounted(() => {
   alive = false;
   window.removeEventListener("online", internet);
+  window.removeEventListener("ppdk:pause", pauseClock);
+  window.removeEventListener("ppdk:resume", resumeClock);
   window.removeEventListener("ppdk:quiet", quietEvent);
   window.speechSynthesis?.cancel();
   void audio?.close();
@@ -224,6 +236,7 @@ function start(ex: Exercise) {
   index.value = 0;
   chosen.value = undefined;
   answers.value = ex.steps.map(() => []);
+  started = Date.now();
   key = newId();
   speak(ex.steps[0].prompt);
 }
@@ -260,6 +273,7 @@ function next() {
   announcePage();
   speak("Well done! You finished!");
   const durable = queue({
+    duration_seconds: Math.min(86400, Math.max(0, Math.round((Date.now() - started) / 1000))),
     attempt_id: key,
     learner_id: learner,
     activity_id: current.value.code,
@@ -296,14 +310,7 @@ function next() {
           >
             <Icon name="contrast" />
           </button>
-          <button
-            aria-label="Mute sound"
-            title="Mute sound"
-            :aria-pressed="muted"
-            @click="quiet(!muted)"
-          >
-            <Icon :name="muted ? 'mute' : 'sound'" />
-          </button>
+
           <button
             aria-label="Reduce motion"
             title="Reduce motion"

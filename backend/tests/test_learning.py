@@ -44,6 +44,21 @@ class LearningTests(APITestCase):
         self.assertEqual(self.send(answers=[[0,1],[2],[0]]).status_code,400)
         self.assertEqual(Reward.objects.count(),1)
 
+    def test_progress_bridge(self):
+        answers = [[0, 1], [2], [0]]
+        for _ in range(2):
+            self.assertEqual(self.send(answers=answers, duration_seconds=17).status_code, 200)
+        report = self.client.get("/api/progress/me").data
+        self.assertEqual(report["summary"]["completed"], 1)
+        row = report["records"][0]
+        self.assertEqual(str(row["completion_id"]), self.data["attempt_id"])
+        self.assertEqual(row["category"], "mathematics")
+        self.assertEqual(row["score"], 67)
+        self.assertEqual(row["duration_seconds"], 17)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer "+self.teacher["access"])
+        report = self.client.get("/api/dashboard/learner/1/report").data
+        self.assertEqual(report["summary"]["completed"], 1)
+
     def test_scoring(self):
         self.assertEqual(self.send(answers=[[0,1],[2],[0]], stars=99).data['stars'],2)
         self.assertEqual(self.send(attempt_id=str(uuid.uuid4()),answers=[[0,1],[1,2],[1,0]]).data['stars'],1)

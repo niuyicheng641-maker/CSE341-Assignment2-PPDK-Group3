@@ -21,6 +21,8 @@
     "vite.config.ts",
     "loginPages/**/*.ts",
     "loginPages/**/*.vue",
-    "router/**/*.ts"
+    "router/**/*.ts",
+    "dashboardPages/**/*.ts", "dashboardPages/**/*.vue",
+    "progressPages/**/*.ts", "progressPages/**/*.vue"
   ]
 }
