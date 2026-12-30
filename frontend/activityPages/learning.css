@@ -1,0 +1,549 @@
+.garden {
+  --accent: #116850;
+  --bg: #f7f8f0;
+  --paper: white;
+  --line: #d4e2d9;
+  --shade: #dce5dc;
+  --muted: #47625e;
+  --mint: #e4f5e9;
+  --gold: #ffedb1;
+  --focus: #c24a18;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+.garden.contrast {
+  color: #fff;
+  --accent: #ffe266;
+  --bg: #070c12;
+  --paper: #111c24;
+  --line: #e1eae8;
+  --shade: #fff;
+  --muted: #ffed9c;
+  --mint: #173939;
+  --gold: #342c10;
+  --focus: #7cfbff;
+}
+.garden .frame {
+  width: min(1120px, 93%);
+  margin: auto;
+}
+.garden .stage {
+  padding: 1.1em 0 2em;
+  outline: 0;
+}
+.garden header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.garden :is(button, a),
+.garden .bank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 16px;
+  padding: 0.5em 0.88em;
+  border: 2px solid var(--line);
+  font: inherit;
+  font-weight: 850;
+  color: inherit;
+  background: var(--paper);
+  text-decoration: none;
+}
+.garden :is(button, a):focus-visible {
+  outline-color: var(--focus);
+}
+.garden :is(button, a):hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.garden :is(button, a):active:not(:disabled) {
+  transform: translateY(2px);
+}
+.garden .nav,
+.garden .row,
+.garden .tools,
+.garden .notice,
+.garden .toolbar,
+.garden .progress,
+.garden .cardtext {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.52em;
+}
+.garden .nav {
+  padding: 12px 0;
+}
+.garden .tools > * {
+  border-radius: 50%;
+  padding: 0.45em;
+}
+.garden .tools .bank {
+  border-radius: 24px;
+  padding: 0 0.8em;
+  background: var(--gold);
+  border-color: transparent;
+  font-weight: 900;
+}
+.garden .bank img {
+  width: 1.35em;
+}
+.garden .notice {
+  background: var(--gold);
+  padding: 0.65em;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+.garden .tools [aria-pressed="true"],
+.garden .levels [aria-pressed="true"],
+.garden .primary,
+.garden .choices .good {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+.garden h1,
+.garden h2,
+.garden .cardtext b {
+  font:
+    750 2em/1.08 Baloo,
+    Nunito,
+    sans-serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.garden p {
+  margin: 0.35em 0;
+}
+.garden .toolbar {
+  margin: 1em 0;
+}
+.garden .levels {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  background: var(--paper);
+  gap: 2px;
+}
+.garden .levels button {
+  font-size: 0.86em;
+  border-color: transparent;
+  gap: 8px;
+}
+.garden .levels b {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: var(--mint);
+  color: var(--accent);
+  border-radius: 50%;
+}
+.garden .levels [aria-pressed="true"] b {
+  background: var(--paper);
+}
+.garden .summary {
+  font-size: 0.86em;
+  color: var(--muted);
+  font-weight: 800;
+}
+.garden .cards,
+.garden .medals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1em;
+}
+.garden [data-art] {
+  --tint: #ffe7d3;
+}
+.garden [data-art="2"] {
+  --tint: #d7edff;
+}
+.garden [data-art="3"] {
+  --tint: #ebe4ff;
+}
+.garden [data-art="4"] {
+  --tint: #d6f3df;
+}
+.garden [data-art="5"] {
+  --tint: #d1f3f6;
+}
+.garden [data-art="6"] {
+  --tint: #ffe0e7;
+}
+.garden [data-art="7"] {
+  --tint: #feefc7;
+}
+.garden [data-art="8"] {
+  --tint: #e7f3cf;
+}
+.garden .cards button,
+.garden article,
+.garden .choices button {
+  box-shadow: 0 4px var(--shade);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+  border-radius: 24px;
+  gap: 0;
+}
+.garden .illustration {
+  width: 100%;
+  height: clamp(106px, 14vh, 146px);
+  background: var(--tint);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.garden .illustration img {
+  position: absolute;
+  width: 91%;
+  height: 95%;
+  object-fit: contain;
+}
+.garden .tick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+  background: #147759;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: flex;
+  padding: 3px;
+}
+.garden .cardtext {
+  padding: 0.76em 0.83em;
+  text-align: left;
+  width: 100%;
+  flex-wrap: nowrap;
+  flex: 1;
+  gap: 0.3em;
+}
+.garden .cardtext small,
+.garden .new-badge small {
+  display: block;
+  font-size: 0.71em;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+.garden .cardtext b {
+  display: block;
+  font-size: 1.07em;
+}
+.garden svg {
+  flex: none;
+}
+.garden .cardtext svg {
+  color: var(--accent);
+  width: 1.08em;
+}
+.garden .shelf {
+  text-align: center;
+  padding: 1em 0;
+}
+.garden .medals {
+  margin-top: 1.3em;
+}
+.garden article {
+  padding: 0.9em;
+  align-items: center;
+  gap: 0.5em;
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
+.garden article img {
+  width: 104px;
+  height: 100px;
+  border-radius: 50%;
+  padding: 8px;
+  background: var(--tint);
+  filter: grayscale(1);
+  border: 4px dashed #96abb1;
+}
+.garden article.won img {
+  filter: none;
+  border: 4px solid #f2b83b;
+}
+.garden article h2 {
+  font-size: 1.2em;
+}
+.garden article :is(button, span) {
+  font-size: 0.85em;
+}
+.garden .earned {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-weight: 900;
+  min-height: 48px;
+}
+.garden .play,
+.garden .finish {
+  max-width: 860px;
+  margin: 1em auto;
+  padding: clamp(18px, 4vw, 44px);
+  border: 2px solid var(--line);
+  border-radius: 32px;
+  text-align: center;
+  background: var(--paper);
+  box-shadow: 0 5px var(--shade);
+}
+.garden .progress {
+  font-weight: 850;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+.garden .track {
+  display: flex;
+  gap: 7px;
+  margin: 0.7em auto 1.8em;
+}
+.garden .track i {
+  height: 9px;
+  border-radius: 10px;
+  background: var(--line);
+  flex: 1;
+}
+.garden .track .lit {
+  background: var(--accent);
+}
+.garden .play .picture {
+  font-size: clamp(38px, 6vw, 68px);
+  margin: 0.5em 0;
+  font-weight: 900;
+  line-height: 1.3;
+  border-radius: 22px;
+  background: var(--tint);
+  padding: 0.45em 0.18em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.garden.contrast .play .picture {
+  background: var(--mint);
+}
+.garden .play .picture.long {
+  font-size: clamp(28px, 4vw, 46px);
+}
+.garden .choices {
+  display: grid;
+  gap: 0.7em;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+}
+.garden .choices button {
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  font-size: 1.2em;
+  min-height: 104px;
+  overflow-wrap: anywhere;
+  padding: 0.65em;
+  position: relative;
+}
+.garden .choices button span {
+  font-size: 1.5em;
+}
+.garden .choices button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.garden .choices .picked:not(.good) {
+  border-color: #d57821;
+  background: var(--gold);
+}
+.garden .pop {
+  width: 30px;
+  position: absolute;
+  top: 3px;
+  right: 5px;
+}
+.garden .row {
+  justify-content: center;
+  margin-top: 1.6em;
+  gap: 1em;
+  min-height: 56px;
+}
+.garden .row strong:empty {
+  display: none;
+}
+.garden .row button {
+  min-height: 56px;
+}
+.garden .stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0.3em 0 1.1em;
+}
+.garden .stars img {
+  width: min(22%, 100px);
+}
+.garden .stars img:nth-child(2) {
+  margin-top: -18px;
+}
+.garden .new-badge {
+  background: var(--gold);
+  text-align: left;
+  gap: 1em;
+  margin-top: 1em;
+  border-radius: 22px;
+}
+.garden .new-badge .reward-art {
+  width: 74px;
+}
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden:not(.reduced) :is(.stars img, .pop, .new-badge) {
+    animation: bloom 0.46s ease-out both;
+  }
+  .garden:not(.reduced) .illustration img {
+    transition: transform 0.2s;
+  }
+  .garden:not(.reduced) .cards button:hover img {
+    transform: scale(1.05) rotate(-2deg);
+  }
+}
+@media (max-width: 960px) {
+  .garden .cards,
+  .garden .medals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .garden .nav {
+    justify-content: center;
+  }
+  .garden .back {
+    padding: 0.35em 0.5em;
+  }
+  .garden .tools {
+    gap: 6px;
+  }
+  .garden .tools > * {
+    padding: 0.25em;
+  }
+  .garden .summary {
+    display: none;
+  }
+  .garden .cards,
+  .garden .medals {
+    gap: 14px;
+  }
+  .garden .cardtext {
+    padding: 0.65em;
+  }
+  .garden .cardtext b {
+    font-size: 0.97em;
+  }
+  .garden .cardtext svg {
+    display: none;
+  }
+  .garden .levels {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .garden .levels button {
+    padding: 0.28em 0.2em;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    font-size: max(14px, 0.73em);
+    overflow-wrap: anywhere;
+  }
+  .garden .nav {
+    gap: 8px;
+  }
+  .garden .choices {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+  .garden .choices button {
+    font-size: 1em;
+    min-height: 82px;
+    padding: 0.6em 0.35em;
+  }
+  .garden .play h1,
+  .garden .finish h1 {
+    font-size: 1.5em;
+  }
+  .garden .row {
+    gap: 0.5em;
+    margin-top: 1em;
+  }
+  .garden .row button {
+    padding: 0.42em 0.54em;
+  }
+  .garden .play,
+  .garden .finish {
+    margin: 0;
+    padding: 14px;
+  }
+  .garden .track {
+    margin-bottom: 1em;
+  }
+  .garden .illustration {
+    height: 94px;
+  }
+  .garden .pop {
+    width: 20px;
+  }
+  .garden article {
+    padding: 0.6em;
+  }
+  .garden article button {
+    padding: 0.3em;
+  }
+  .garden .new-badge {
+    gap: 0.4em;
+  }
+  .garden .play .picture {
+    font-size: clamp(26px, 8vw, 38px);
+  }
+}
+@media (max-width: 360px) {
+  .garden .medals,
+  .garden .cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .garden .choices.compact {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+  .garden .choices:not(.compact) button:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+  .garden .choices:not(.compact) button {
+    min-height: 68px;
+  }
+  .garden .choices .good {
+    padding-top: 1em;
+  }
+  .garden .cardtext {
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 961px) {
+}

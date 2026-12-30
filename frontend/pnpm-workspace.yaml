@@ -1,0 +1,5 @@
+# pnpm 11 reads build-script approvals from this file.
+# Only these two dependencies need to run install scripts for the Vue build.
+allowBuilds:
+  esbuild: true
+  vue-demi: true

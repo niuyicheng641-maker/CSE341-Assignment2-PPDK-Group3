@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="616" viewBox="0 0 1120 616" role="img" aria-labelledby="title desc">
+  <title id="title">Learning Garden deployment and data flow</title>
+  <desc id="desc">A teacher and a learner share a Vue interface. Requests go through a Django role check to activity and reporting services. A transaction links the attempt, reward and progress. The two reports share the same record.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path fill="#246954" d="M0,0 L10,5 0,10Z"/>
+    </marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#183e40}
+      .tag{font-size:16px;font-weight:700;letter-spacing:1.8px;fill:#116451}
+      .name{font-size:24px;font-weight:700}
+      .body{font-size:18px;fill:#294f51}
+      .line{fill:none;stroke:#246954;stroke-width:3;marker-end:url(#arrow)}
+      .card{stroke:#bdd6cd;stroke-width:1.5;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1120" height="616" rx="26" fill="#f6f9f4"/>
+  <text x="38" y="46" class="tag">BROWSER   /   VUE 3</text>
+  <rect x="38" y="66" width="318" height="99" rx="15" fill="#dfefe7"/>
+  <text x="60" y="104" class="name">Teacher workspace</text>
+  <text x="60" y="136" class="body">Open a session or read a report</text>
+  <rect x="398" y="66" width="324" height="99" rx="15" fill="#dff0fb"/>
+  <text x="420" y="104" class="name">Learner interface</text>
+  <text x="420" y="136" class="body">Play, ask for help and pause</text>
+  <rect x="764" y="66" width="318" height="99" rx="15" fill="#fbecce"/>
+  <text x="786" y="104" class="name">Pending results</text>
+  <text x="786" y="136" class="body">Queue by ID and retry online</text>
+  <path class="line" d="M722 115H759"/>
+  <path class="line" d="M197 165V211"/>
+  <path class="line" d="M560 165V211"/>
+  <path class="line" d="M923 165V211"/>
+  <rect x="38" y="218" width="1044" height="76" rx="14" fill="#105845"/>
+  <text x="560" y="249" text-anchor="middle" style="font-size:23px;font-weight:700;fill:#fff">Django REST API</text>
+  <text x="560" y="276" text-anchor="middle" style="font-size:18px;fill:#e0f6e1">Check the role, active classroom and learner before granting access</text>
+  <path class="line" d="M923 294V341"/>
+  <path class="line" d="M197 294V341"/><path class="line" d="M560 294V341"/>
+  <rect class="card" x="38" y="348" width="318" height="103" rx="14"/>
+  <rect class="card" x="398" y="348" width="324" height="103" rx="14"/>
+  <rect class="card" x="764" y="348" width="318" height="103" rx="14"/>
+  <text x="60" y="388" class="name">Classroom service</text>
+  <text x="60" y="421" class="body">Sessions and preferences</text>
+  <text x="420" y="388" class="name">Activities and rewards</text>
+  <text x="420" y="421" class="body">Grade answers and assign stars</text>
+  <text x="786" y="388" class="name">Progress and reports</text>
+  <text x="786" y="421" class="body">Read, print and export results</text>
+  <path class="line" d="M197 451V490"/>
+  <path class="line" d="M560 451V490"/>
+  <path class="line" d="M923 496V457"/>
+  <rect x="38" y="497" width="1044" height="93" rx="14" fill="#e2efe8" stroke="#a3c6b6"/>
+  <text x="560" y="534" text-anchor="middle" class="name">SQLite locally   ·   PostgreSQL for hosting</text>
+  <text x="560" y="565" text-anchor="middle" class="body">A graded submission saves the attempt, award and progress record in one transaction.</text>
+</svg>

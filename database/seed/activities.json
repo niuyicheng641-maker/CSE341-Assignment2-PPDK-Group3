@@ -1,0 +1,1842 @@
+[
+  {
+    "model": "user_login.activity",
+    "pk": "01-words",
+    "fields": {
+      "category": "Literacy",
+      "title": "Picture words",
+      "icon": "📚",
+      "steps": [
+        {
+          "prompt": "Find the word for this picture.",
+          "picture": "🐱",
+          "choices": [
+            {
+              "icon": "",
+              "label": "Dog"
+            },
+            {
+              "icon": "",
+              "label": "Cat"
+            },
+            {
+              "icon": "",
+              "label": "Sun"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Which word matches?",
+          "picture": "☀️",
+          "choices": [
+            {
+              "icon": "",
+              "label": "Sun"
+            },
+            {
+              "icon": "",
+              "label": "Bus"
+            },
+            {
+              "icon": "",
+              "label": "Hat"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Read and choose.",
+          "picture": "🚌",
+          "choices": [
+            {
+              "icon": "",
+              "label": "Bed"
+            },
+            {
+              "icon": "",
+              "label": "Car"
+            },
+            {
+              "icon": "",
+              "label": "Bus"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "02-count",
+    "fields": {
+      "category": "Mathematics",
+      "title": "Count together",
+      "icon": "🍎",
+      "steps": [
+        {
+          "prompt": "How many apples?",
+          "picture": "🍎 🍎",
+          "choices": [
+            {
+              "icon": "",
+              "label": "1"
+            },
+            {
+              "icon": "",
+              "label": "2"
+            },
+            {
+              "icon": "",
+              "label": "3"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "How many fish?",
+          "picture": "🐟 🐟 🐟",
+          "choices": [
+            {
+              "icon": "",
+              "label": "2"
+            },
+            {
+              "icon": "",
+              "label": "4"
+            },
+            {
+              "icon": "",
+              "label": "3"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "How many flowers?",
+          "picture": "🌻 🌻 🌻 🌻",
+          "choices": [
+            {
+              "icon": "",
+              "label": "4"
+            },
+            {
+              "icon": "",
+              "label": "5"
+            },
+            {
+              "icon": "",
+              "label": "3"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "03-shapes",
+    "fields": {
+      "category": "Cognitive Skills",
+      "title": "What comes next?",
+      "icon": "🧩",
+      "steps": [
+        {
+          "prompt": "Continue the pattern.",
+          "picture": "🔵 🔺 🔵 ❔",
+          "choices": [
+            {
+              "icon": "🔵",
+              "label": "Circle"
+            },
+            {
+              "icon": "🔺",
+              "label": "Triangle"
+            },
+            {
+              "icon": "🟩",
+              "label": "Square"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "What comes next?",
+          "picture": "🟩 🔵 🟩 ❔",
+          "choices": [
+            {
+              "icon": "🔵",
+              "label": "Circle"
+            },
+            {
+              "icon": "🔺",
+              "label": "Triangle"
+            },
+            {
+              "icon": "🟩",
+              "label": "Square"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Finish the pattern.",
+          "picture": "🔺 🟩 🔺 ❔",
+          "choices": [
+            {
+              "icon": "🔵",
+              "label": "Circle"
+            },
+            {
+              "icon": "🔺",
+              "label": "Triangle"
+            },
+            {
+              "icon": "🟩",
+              "label": "Square"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "04-talk",
+    "fields": {
+      "category": "Communication",
+      "title": "Say what you need",
+      "icon": "💬",
+      "steps": [
+        {
+          "prompt": "You are thirsty. What can you say?",
+          "picture": "🥤",
+          "choices": [
+            {
+              "icon": "🧸",
+              "label": "Let’s play"
+            },
+            {
+              "icon": "💧",
+              "label": "Water, please"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "You need help. What can you say?",
+          "picture": "🙋",
+          "choices": [
+            {
+              "icon": "🤝",
+              "label": "Help me, please"
+            },
+            {
+              "icon": "👋",
+              "label": "Goodbye"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "You need some rest. What can you say?",
+          "picture": "🥱",
+          "choices": [
+            {
+              "icon": "⚽",
+              "label": "Let’s run"
+            },
+            {
+              "icon": "🪑",
+              "label": "I need a break"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "05-wash",
+    "fields": {
+      "category": "Daily Living Skills",
+      "title": "Wash your hands",
+      "icon": "🧼",
+      "steps": [
+        {
+          "prompt": "Wet your hands. What do you need?",
+          "picture": "👐",
+          "choices": [
+            {
+              "icon": "🚰",
+              "label": "Water"
+            },
+            {
+              "icon": "📖",
+              "label": "Book"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Add soap. Choose the soap.",
+          "picture": "👐 💧",
+          "choices": [
+            {
+              "icon": "🧦",
+              "label": "Socks"
+            },
+            {
+              "icon": "🧼",
+              "label": "Soap"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Rub your hands for 20 seconds.",
+          "picture": "🫧",
+          "choices": [
+            {
+              "icon": "👏",
+              "label": "Rub hands"
+            },
+            {
+              "icon": "🖍️",
+              "label": "Draw"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Rinse off the bubbles.",
+          "picture": "🫧 👐",
+          "choices": [
+            {
+              "icon": "🪴",
+              "label": "Plant"
+            },
+            {
+              "icon": "🚰",
+              "label": "Rinse"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Dry your clean hands.",
+          "picture": "👐",
+          "choices": [
+            {
+              "icon": "🧻",
+              "label": "Paper towel"
+            },
+            {
+              "icon": "🧼",
+              "label": "More soap"
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "06-friends",
+    "fields": {
+      "category": "Social Skills",
+      "title": "Being a friend",
+      "icon": "🤝",
+      "steps": [
+        {
+          "prompt": "A friend waves. What can you do?",
+          "picture": "👋",
+          "choices": [
+            {
+              "icon": "👋",
+              "label": "Wave back"
+            },
+            {
+              "icon": "😴",
+              "label": "Sleep"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "A friend gives you a gift.",
+          "picture": "🎁",
+          "choices": [
+            {
+              "icon": "🏃",
+              "label": "Run away"
+            },
+            {
+              "icon": "😊",
+              "label": "Say thank you"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Your friend looks sad.",
+          "picture": "😢",
+          "choices": [
+            {
+              "icon": "🤣",
+              "label": "Laugh"
+            },
+            {
+              "icon": "💬",
+              "label": "Ask if they are OK"
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "07-first",
+    "fields": {
+      "category": "Literacy",
+      "title": "First letters",
+      "icon": "🔤",
+      "steps": [
+        {
+          "prompt": "Apple starts with…",
+          "picture": "🍎",
+          "choices": [
+            {
+              "icon": "",
+              "label": "B"
+            },
+            {
+              "icon": "",
+              "label": "A"
+            },
+            {
+              "icon": "",
+              "label": "C"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Ball starts with…",
+          "picture": "⚽",
+          "choices": [
+            {
+              "icon": "",
+              "label": "B"
+            },
+            {
+              "icon": "",
+              "label": "P"
+            },
+            {
+              "icon": "",
+              "label": "D"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Cat starts with…",
+          "picture": "🐱",
+          "choices": [
+            {
+              "icon": "",
+              "label": "K"
+            },
+            {
+              "icon": "",
+              "label": "T"
+            },
+            {
+              "icon": "",
+              "label": "C"
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "01-words-l2",
+    "fields": {
+      "category": "Literacy",
+      "title": "Picture words",
+      "icon": "📚",
+      "steps": [
+        {
+          "prompt": "Which word matches?",
+          "picture": "🐸",
+          "choices": [
+            {
+              "label": "Frog",
+              "icon": ""
+            },
+            {
+              "label": "Fish",
+              "icon": ""
+            },
+            {
+              "label": "Fox",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Which word matches?",
+          "picture": "🌙",
+          "choices": [
+            {
+              "label": "Noon",
+              "icon": ""
+            },
+            {
+              "label": "Moon",
+              "icon": ""
+            },
+            {
+              "label": "Star",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Which word matches?",
+          "picture": "🐑",
+          "choices": [
+            {
+              "label": "Ship",
+              "icon": ""
+            },
+            {
+              "label": "Shoe",
+              "icon": ""
+            },
+            {
+              "label": "Sheep",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Which word matches?",
+          "picture": "🍞",
+          "choices": [
+            {
+              "label": "Bread",
+              "icon": ""
+            },
+            {
+              "label": "Bear",
+              "icon": ""
+            },
+            {
+              "label": "Bird",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "01-words-l3",
+    "fields": {
+      "category": "Literacy",
+      "title": "Picture words",
+      "icon": "📚",
+      "steps": [
+        {
+          "prompt": "Pick the missing word.",
+          "picture": "🦆 A duck can ___ .",
+          "choices": [
+            {
+              "label": "read",
+              "icon": ""
+            },
+            {
+              "label": "swim",
+              "icon": ""
+            },
+            {
+              "label": "cook",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Pick the missing word.",
+          "picture": "🌧️ It is ___ .",
+          "choices": [
+            {
+              "label": "raining",
+              "icon": ""
+            },
+            {
+              "label": "snowing",
+              "icon": ""
+            },
+            {
+              "label": "sunny",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Pick the missing word.",
+          "picture": "🐝 The bee can ___ .",
+          "choices": [
+            {
+              "label": "bark",
+              "icon": ""
+            },
+            {
+              "label": "fly",
+              "icon": ""
+            },
+            {
+              "label": "write",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Pick the missing word.",
+          "picture": "🧊 Ice feels ___ .",
+          "choices": [
+            {
+              "label": "warm",
+              "icon": ""
+            },
+            {
+              "label": "hot",
+              "icon": ""
+            },
+            {
+              "label": "cold",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Pick the missing word.",
+          "picture": "🥕 I eat a ___ .",
+          "choices": [
+            {
+              "label": "sock",
+              "icon": ""
+            },
+            {
+              "label": "carrot",
+              "icon": ""
+            },
+            {
+              "label": "spoon",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "02-count-l2",
+    "fields": {
+      "category": "Mathematics",
+      "title": "Count together",
+      "icon": "🍎",
+      "steps": [
+        {
+          "prompt": "Count the berries.",
+          "picture": "🍓 🍓 🍓 🍓 🍓",
+          "choices": [
+            {
+              "label": "4",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            },
+            {
+              "label": "6",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Count the flowers.",
+          "picture": "🌻 🌻 🌻 🌻 🌻 🌻 🌻",
+          "choices": [
+            {
+              "label": "8",
+              "icon": ""
+            },
+            {
+              "label": "7",
+              "icon": ""
+            },
+            {
+              "label": "6",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Count the fish.",
+          "picture": "🐠 🐠 🐠 🐠 🐠 🐠",
+          "choices": [
+            {
+              "label": "7",
+              "icon": ""
+            },
+            {
+              "label": "6",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Count the oranges.",
+          "picture": "🍊 🍊 🍊 🍊 🍊 🍊 🍊 🍊",
+          "choices": [
+            {
+              "label": "9",
+              "icon": ""
+            },
+            {
+              "label": "8",
+              "icon": ""
+            },
+            {
+              "label": "7",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "02-count-l3",
+    "fields": {
+      "category": "Mathematics",
+      "title": "Count together",
+      "icon": "🍎",
+      "steps": [
+        {
+          "prompt": "How many in all?",
+          "picture": "2 + 3",
+          "choices": [
+            {
+              "label": "6",
+              "icon": ""
+            },
+            {
+              "label": "4",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "How many in all?",
+          "picture": "4 + 2",
+          "choices": [
+            {
+              "label": "6",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            },
+            {
+              "label": "7",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "How many in all?",
+          "picture": "5 + 4",
+          "choices": [
+            {
+              "label": "10",
+              "icon": ""
+            },
+            {
+              "label": "9",
+              "icon": ""
+            },
+            {
+              "label": "8",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "How many are left?",
+          "picture": "7 − 3",
+          "choices": [
+            {
+              "label": "4",
+              "icon": ""
+            },
+            {
+              "label": "3",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "How many are left?",
+          "picture": "9 − 2",
+          "choices": [
+            {
+              "label": "6",
+              "icon": ""
+            },
+            {
+              "label": "7",
+              "icon": ""
+            },
+            {
+              "label": "8",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "03-shapes-l2",
+    "fields": {
+      "category": "Cognitive Skills",
+      "title": "What comes next?",
+      "icon": "🧩",
+      "steps": [
+        {
+          "prompt": "What comes next?",
+          "picture": "🔵 🔵 🟩 🔵 🔵 ❔",
+          "choices": [
+            {
+              "label": "Square",
+              "icon": ""
+            },
+            {
+              "label": "Circle",
+              "icon": ""
+            },
+            {
+              "label": "Triangle",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "What comes next?",
+          "picture": "🟩 🔺 🔵 🟩 🔺 ❔",
+          "choices": [
+            {
+              "label": "Triangle",
+              "icon": ""
+            },
+            {
+              "label": "Square",
+              "icon": ""
+            },
+            {
+              "label": "Circle",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "What comes next?",
+          "picture": "🔺 🔵 🔵 🔺 🔵 🔵 ❔",
+          "choices": [
+            {
+              "label": "Square",
+              "icon": ""
+            },
+            {
+              "label": "Circle",
+              "icon": ""
+            },
+            {
+              "label": "Triangle",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "What comes next?",
+          "picture": "🟩 🟩 🔺 🟩 🟩 ❔",
+          "choices": [
+            {
+              "label": "Circle",
+              "icon": ""
+            },
+            {
+              "label": "Square",
+              "icon": ""
+            },
+            {
+              "label": "Triangle",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "03-shapes-l3",
+    "fields": {
+      "category": "Cognitive Skills",
+      "title": "What comes next?",
+      "icon": "🧩",
+      "steps": [
+        {
+          "prompt": "Which number comes next?",
+          "picture": "1  3  5  ?",
+          "choices": [
+            {
+              "label": "6",
+              "icon": ""
+            },
+            {
+              "label": "8",
+              "icon": ""
+            },
+            {
+              "label": "7",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Which number comes next?",
+          "picture": "2  4  6  ?",
+          "choices": [
+            {
+              "label": "8",
+              "icon": ""
+            },
+            {
+              "label": "7",
+              "icon": ""
+            },
+            {
+              "label": "9",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Which number comes next?",
+          "picture": "9  8  7  ?",
+          "choices": [
+            {
+              "label": "7",
+              "icon": ""
+            },
+            {
+              "label": "6",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Which number comes next?",
+          "picture": "10  8  6  ?",
+          "choices": [
+            {
+              "label": "3",
+              "icon": ""
+            },
+            {
+              "label": "5",
+              "icon": ""
+            },
+            {
+              "label": "4",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Which number comes next?",
+          "picture": "5  10  15  ?",
+          "choices": [
+            {
+              "label": "21",
+              "icon": ""
+            },
+            {
+              "label": "19",
+              "icon": ""
+            },
+            {
+              "label": "20",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "04-talk-l2",
+    "fields": {
+      "category": "Communication",
+      "title": "Say what you need",
+      "icon": "💬",
+      "steps": [
+        {
+          "prompt": "You feel cold. What could you ask for?",
+          "picture": "🥶",
+          "choices": [
+            {
+              "label": "A jacket, please",
+              "icon": ""
+            },
+            {
+              "label": "Ice, please",
+              "icon": ""
+            },
+            {
+              "label": "A fan, please",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "You did not hear the question.",
+          "picture": "👂",
+          "choices": [
+            {
+              "label": "Please say it again",
+              "icon": ""
+            },
+            {
+              "label": "I am cold",
+              "icon": ""
+            },
+            {
+              "label": "I am full",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Your pencil broke. What do you need?",
+          "picture": "✏️",
+          "choices": [
+            {
+              "label": "A towel",
+              "icon": ""
+            },
+            {
+              "label": "A plate",
+              "icon": ""
+            },
+            {
+              "label": "A new pencil",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "The room is too loud.",
+          "picture": "📢",
+          "choices": [
+            {
+              "label": "Please turn it up",
+              "icon": ""
+            },
+            {
+              "label": "Please turn it down",
+              "icon": ""
+            },
+            {
+              "label": "More noise, please",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "04-talk-l3",
+    "fields": {
+      "category": "Communication",
+      "title": "Say what you need",
+      "icon": "💬",
+      "steps": [
+        {
+          "prompt": "You need to find the bathroom.",
+          "picture": "🚻",
+          "choices": [
+            {
+              "label": "What time is it?",
+              "icon": ""
+            },
+            {
+              "label": "When is lunch?",
+              "icon": ""
+            },
+            {
+              "label": "Where is the bathroom?",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "You want to join a game.",
+          "picture": "🏀",
+          "choices": [
+            {
+              "label": "What is for lunch?",
+              "icon": ""
+            },
+            {
+              "label": "Are we done?",
+              "icon": ""
+            },
+            {
+              "label": "Can I play too?",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "You are full. Someone offers more food.",
+          "picture": "🥣",
+          "choices": [
+            {
+              "label": "More, please",
+              "icon": ""
+            },
+            {
+              "label": "Can I have two?",
+              "icon": ""
+            },
+            {
+              "label": "No more, thank you",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "You want help tying your shoes.",
+          "picture": "👟",
+          "choices": [
+            {
+              "label": "May I have water?",
+              "icon": ""
+            },
+            {
+              "label": "Can I borrow a book?",
+              "icon": ""
+            },
+            {
+              "label": "Can you help me tie these?",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "You want to finish your picture later.",
+          "picture": "🎨",
+          "choices": [
+            {
+              "label": "Can I have a snack?",
+              "icon": ""
+            },
+            {
+              "label": "Please throw this away",
+              "icon": ""
+            },
+            {
+              "label": "Can I save this for later?",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "05-wash-l2",
+    "fields": {
+      "category": "Daily Living Skills",
+      "title": "Wash your hands",
+      "icon": "🧼",
+      "steps": [
+        {
+          "prompt": "Before washing, what do you turn on?",
+          "picture": "👐",
+          "choices": [
+            {
+              "label": "Tap",
+              "icon": ""
+            },
+            {
+              "label": "TV",
+              "icon": ""
+            },
+            {
+              "label": "Lamp",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Your hands are wet. Add…",
+          "picture": "💧",
+          "choices": [
+            {
+              "label": "Soap",
+              "icon": ""
+            },
+            {
+              "label": "Sand",
+              "icon": ""
+            },
+            {
+              "label": "Paint",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "There is soap on your hands. Now…",
+          "picture": "🧼",
+          "choices": [
+            {
+              "label": "Dry hands",
+              "icon": ""
+            },
+            {
+              "label": "Rub hands",
+              "icon": ""
+            },
+            {
+              "label": "Get dressed",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "After rubbing for 20 seconds, what comes next?",
+          "picture": "🫧",
+          "choices": [
+            {
+              "label": "Add paint",
+              "icon": ""
+            },
+            {
+              "label": "Go outside",
+              "icon": ""
+            },
+            {
+              "label": "Rinse",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Your hands are clean and wet. Now…",
+          "picture": "💦",
+          "choices": [
+            {
+              "label": "Add more soap",
+              "icon": ""
+            },
+            {
+              "label": "Put on gloves",
+              "icon": ""
+            },
+            {
+              "label": "Dry them",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "05-wash-l3",
+    "fields": {
+      "category": "Daily Living Skills",
+      "title": "Wash your hands",
+      "icon": "🧼",
+      "steps": [
+        {
+          "prompt": "Before preparing food, what should you do?",
+          "picture": "🥗",
+          "choices": [
+            {
+              "label": "Put on shoes",
+              "icon": ""
+            },
+            {
+              "label": "Play outside",
+              "icon": ""
+            },
+            {
+              "label": "Wash hands",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Your hands are wet. What removes dirt?",
+          "picture": "👐",
+          "choices": [
+            {
+              "label": "Cooking oil",
+              "icon": ""
+            },
+            {
+              "label": "Soap",
+              "icon": ""
+            },
+            {
+              "label": "A dry towel",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "How long should you scrub with soap?",
+          "picture": "⏱️",
+          "choices": [
+            {
+              "label": "5 seconds",
+              "icon": ""
+            },
+            {
+              "label": "2 seconds",
+              "icon": ""
+            },
+            {
+              "label": "20 seconds",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "You still see bubbles. What should you do?",
+          "picture": "🫧",
+          "choices": [
+            {
+              "label": "Rinse again",
+              "icon": ""
+            },
+            {
+              "label": "Start cooking",
+              "icon": ""
+            },
+            {
+              "label": "Leave them",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Your hands are clean. Choose a way to dry them.",
+          "picture": "🤲",
+          "choices": [
+            {
+              "label": "Floor mat",
+              "icon": ""
+            },
+            {
+              "label": "Clean towel",
+              "icon": ""
+            },
+            {
+              "label": "Dirty shirt",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "06-friends-l2",
+    "fields": {
+      "category": "Social Skills",
+      "title": "Being a friend",
+      "icon": "🤝",
+      "steps": [
+        {
+          "prompt": "Someone else is using the swing.",
+          "picture": "🛝",
+          "choices": [
+            {
+              "label": "Wait my turn",
+              "icon": ""
+            },
+            {
+              "label": "Push them",
+              "icon": ""
+            },
+            {
+              "label": "Grab the swing",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "You accidentally bump a friend.",
+          "picture": "🫂",
+          "choices": [
+            {
+              "label": "Push again",
+              "icon": ""
+            },
+            {
+              "label": "Say sorry",
+              "icon": ""
+            },
+            {
+              "label": "Point and laugh",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "You find a classmate’s book.",
+          "picture": "📗",
+          "choices": [
+            {
+              "label": "Keep it",
+              "icon": ""
+            },
+            {
+              "label": "Hide it",
+              "icon": ""
+            },
+            {
+              "label": "Give it back",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "A friend wins a game.",
+          "picture": "🏆",
+          "choices": [
+            {
+              "label": "Say well done",
+              "icon": ""
+            },
+            {
+              "label": "Grab the prize",
+              "icon": ""
+            },
+            {
+              "label": "Call them names",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "06-friends-l3",
+    "fields": {
+      "category": "Social Skills",
+      "title": "Being a friend",
+      "icon": "🤝",
+      "steps": [
+        {
+          "prompt": "Two friends want the same toy.",
+          "picture": "🧸",
+          "choices": [
+            {
+              "label": "Pull it away",
+              "icon": ""
+            },
+            {
+              "label": "Hide it",
+              "icon": ""
+            },
+            {
+              "label": "Take turns",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Your friend says they need space.",
+          "picture": "🪑",
+          "choices": [
+            {
+              "label": "Give them room",
+              "icon": ""
+            },
+            {
+              "label": "Move closer",
+              "icon": ""
+            },
+            {
+              "label": "Hug them anyway",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "You want to borrow a pencil.",
+          "picture": "✏️",
+          "choices": [
+            {
+              "label": "Take it now",
+              "icon": ""
+            },
+            {
+              "label": "Ask first",
+              "icon": ""
+            },
+            {
+              "label": "Hide their bag",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "A classmate is left out.",
+          "picture": "🧍",
+          "choices": [
+            {
+              "label": "Block their way",
+              "icon": ""
+            },
+            {
+              "label": "Invite them to play",
+              "icon": ""
+            },
+            {
+              "label": "Tease them",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "You want to hug a friend.",
+          "picture": "🤗",
+          "choices": [
+            {
+              "label": "Ask if they want a hug",
+              "icon": ""
+            },
+            {
+              "label": "Hug without asking",
+              "icon": ""
+            },
+            {
+              "label": "Pull them closer",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "07-first-l2",
+    "fields": {
+      "category": "Literacy",
+      "title": "First letters",
+      "icon": "🔤",
+      "steps": [
+        {
+          "prompt": "Fish starts with…",
+          "picture": "🐟",
+          "choices": [
+            {
+              "label": "F",
+              "icon": ""
+            },
+            {
+              "label": "S",
+              "icon": ""
+            },
+            {
+              "label": "P",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Rabbit starts with…",
+          "picture": "🐇",
+          "choices": [
+            {
+              "label": "N",
+              "icon": ""
+            },
+            {
+              "label": "R",
+              "icon": ""
+            },
+            {
+              "label": "B",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Duck starts with…",
+          "picture": "🦆",
+          "choices": [
+            {
+              "label": "D",
+              "icon": ""
+            },
+            {
+              "label": "T",
+              "icon": ""
+            },
+            {
+              "label": "C",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Moon starts with…",
+          "picture": "🌙",
+          "choices": [
+            {
+              "label": "M",
+              "icon": ""
+            },
+            {
+              "label": "N",
+              "icon": ""
+            },
+            {
+              "label": "W",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "user_login.activity",
+    "pk": "07-first-l3",
+    "fields": {
+      "category": "Literacy",
+      "title": "First letters",
+      "icon": "🔤",
+      "steps": [
+        {
+          "prompt": "Which word starts with S?",
+          "picture": "☀️",
+          "choices": [
+            {
+              "label": "Run",
+              "icon": ""
+            },
+            {
+              "label": "Sun",
+              "icon": ""
+            },
+            {
+              "label": "Fun",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Which word starts with R?",
+          "picture": "🌈",
+          "choices": [
+            {
+              "label": "Window",
+              "icon": ""
+            },
+            {
+              "label": "Pillow",
+              "icon": ""
+            },
+            {
+              "label": "Rainbow",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Which word starts with P?",
+          "picture": "🐧",
+          "choices": [
+            {
+              "label": "Penguin",
+              "icon": ""
+            },
+            {
+              "label": "Bird",
+              "icon": ""
+            },
+            {
+              "label": "Duck",
+              "icon": ""
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Which word starts with B?",
+          "picture": "🦋",
+          "choices": [
+            {
+              "label": "Dragonfly",
+              "icon": ""
+            },
+            {
+              "label": "Butterfly",
+              "icon": ""
+            },
+            {
+              "label": "Fly",
+              "icon": ""
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Which word starts with T?",
+          "picture": "🐢",
+          "choices": [
+            {
+              "label": "Frog",
+              "icon": ""
+            },
+            {
+              "label": "Fish",
+              "icon": ""
+            },
+            {
+              "label": "Turtle",
+              "icon": ""
+            }
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  }
+]

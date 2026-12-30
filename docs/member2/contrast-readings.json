@@ -1,0 +1,299 @@
+[
+  {
+    "screen": "login",
+    "element": "header",
+    "text": [
+      22,
+      62,
+      59
+    ],
+    "backgroundRows": [
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        245,
+        245,
+        236
+      ]
+    ],
+    "ratio": 10.72
+  },
+  {
+    "screen": "login",
+    "element": "span",
+    "text": [
+      22,
+      62,
+      59
+    ],
+    "backgroundRows": [
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        249,
+        248,
+        239
+      ]
+    ],
+    "ratio": 11.03
+  },
+  {
+    "screen": "login",
+    "element": ".eyebrow",
+    "text": [
+      39,
+      94,
+      100
+    ],
+    "backgroundRows": [
+      [
+        172,
+        224,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ]
+    ],
+    "ratio": 5.12
+  },
+  {
+    "screen": "login",
+    "element": ".intro > h1",
+    "text": [
+      25,
+      62,
+      68
+    ],
+    "backgroundRows": [
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ]
+    ],
+    "ratio": 8.1
+  },
+  {
+    "screen": "login",
+    "element": "em",
+    "text": [
+      19,
+      117,
+      88
+    ],
+    "backgroundRows": [
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ]
+    ],
+    "ratio": 3.96
+  },
+  {
+    "screen": "avatars",
+    "element": "header",
+    "text": [
+      22,
+      62,
+      59
+    ],
+    "backgroundRows": [
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        245,
+        245,
+        236
+      ]
+    ],
+    "ratio": 10.72
+  },
+  {
+    "screen": "avatars",
+    "element": "header > span",
+    "text": [
+      22,
+      62,
+      59
+    ],
+    "backgroundRows": [
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        249,
+        248,
+        239
+      ],
+      [
+        249,
+        248,
+        239
+      ]
+    ],
+    "ratio": 11.03
+  },
+  {
+    "screen": "avatars",
+    "element": ".eyebrow",
+    "text": [
+      39,
+      94,
+      100
+    ],
+    "backgroundRows": [
+      [
+        172,
+        224,
+        252
+      ],
+      [
+        172,
+        224,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ]
+    ],
+    "ratio": 5.12
+  },
+  {
+    "screen": "avatars",
+    "element": ".intro > h1",
+    "text": [
+      25,
+      62,
+      68
+    ],
+    "backgroundRows": [
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ]
+    ],
+    "ratio": 8.1
+  },
+  {
+    "screen": "avatars",
+    "element": "em",
+    "text": [
+      19,
+      117,
+      88
+    ],
+    "backgroundRows": [
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ],
+      [
+        171,
+        223,
+        252
+      ]
+    ],
+    "ratio": 3.96
+  },
+  {
+    "screen": "progress",
+    "element": ".star-total > span[aria-hidden=\"true\"]",
+    "text": [
+      255,
+      229,
+      126
+    ],
+    "backgroundRows": [
+      [
+        33,
+        33,
+        33
+      ],
+      [
+        33,
+        33,
+        33
+      ],
+      [
+        33,
+        33,
+        33
+      ]
+    ],
+    "ratio": 12.85
+  }
+]

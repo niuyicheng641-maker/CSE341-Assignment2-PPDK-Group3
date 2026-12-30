@@ -1,0 +1,22 @@
+01-words OK
+02-count OK
+03-shapes OK
+04-talk OK
+05-wash OK
+06-friends OK
+07-first OK
+01-words-l2 OK
+02-count-l2 OK
+03-shapes-l2 OK
+04-talk-l2 OK
+05-wash-l2 OK
+06-friends-l2 OK
+07-first-l2 OK
+01-words-l3 OK
+02-count-l3 OK
+03-shapes-l3 OK
+04-talk-l3 OK
+05-wash-l3 OK
+06-friends-l3 OK
+07-first-l3 OK
+Login, avatar, contrast, mute switch, reduced motion, retry, offline replay, widths, badges and persisted balance OK
