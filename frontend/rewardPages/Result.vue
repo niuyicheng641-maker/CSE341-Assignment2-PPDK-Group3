@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Icon from "../garden/Icon.vue";
+import Picture from "../child/Picture.vue";
 defineProps<{
   stars: number;
   score: number;
@@ -28,7 +29,7 @@ defineEmits(["again", "home", "badges"]);
       <span role="status">{{ saved ? "Stars saved" : "Stars pending" }}</span>
     </p>
     <button v-if="badge" class="new-badge" @click="$emit('badges')">
-      <img :src="picture" alt="" /><span
+      <Picture :name="picture" class="reward-art" /><span
         ><small>New badge</small>{{ badge }}</span
       ><Icon name="go" />
     </button>

@@ -38,9 +38,21 @@ def record_progress(attempt, duration_seconds):
     from models.progress import Progress, CATEGORIES
     categories = {label: code for code, label in CATEGORIES}
     category = categories.get(attempt.activity.category, "cognitive")
-    Progress.objects.create(
-        completion_id=attempt.pk, learner_id=attempt.learner_id,
-        activity_id=attempt.activity_id, category=category,
-        score=round(100 * attempt.score / attempt.total),
-        completed_at=attempt.completed_at, duration_seconds=duration_seconds,
+    _, created = Progress.objects.get_or_create(
+        completion_id=attempt.pk,
+        defaults=dict(learner_id=attempt.learner_id, activity_id=attempt.activity_id,
+                      category=category, score=round(100 * attempt.score / attempt.total),
+                      completed_at=attempt.completed_at, duration_seconds=duration_seconds),
     )
+    return created
+
+
+def reward_totals(learner_id):
+    """One row per awarded activity level, restricted to the authorised learner."""
+    return list(Reward.objects.filter(attempt__learner_id=learner_id)
+                .order_by("attempt__activity_id").values("attempt__activity_id")
+                .annotate(total=Sum("stars")))
+
+
+def activity_titles():
+    return dict(Activity.objects.values_list("code", "title"))

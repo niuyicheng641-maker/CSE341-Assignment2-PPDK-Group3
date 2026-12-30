@@ -4,7 +4,8 @@ from django.db import transaction
 from datetime import timedelta
 from models.roles import Role
 from models.progress import CATEGORIES
-from repository import progress_repository
+from repository import progress_repository, learning
+from services.rewardService.reporting import reward_summary
 from services.loginService import authorization
 from services.loginService.exceptions import LoginServiceError
 from .reward_bridge import award_for_completion
@@ -18,9 +19,9 @@ def record_completion(principal, data):
     completed_at = data["completed_at"]
     if completed_at > timezone.now() + timedelta(minutes=5):
         raise _error("Completion time cannot be in the future.")
-    # Do NOT accept a teacher ID, ownership or reward amount from the client.
-    # Member 1 supplies the result; the API enforces ranges and ownership,
-    # not the correctness of the child's activity scoring algorithm.
+    # Only the Garden grading endpoint can create a Garden record.
+    if learning.activity(data["activity_id"]):
+        raise _error("Complete Garden activities through the grading service.")
     fields = {key: data[key] for key in (
         "activity_id", "category", "status", "score", "duration_seconds", "completed_at"
     )}
@@ -55,6 +56,7 @@ def own_progress(principal, limit=100, offset=0):
     learner = authorization.require_learner_access(principal, principal.learner_id)
     return {
         "learner": learner,
+        "rewards": reward_summary(learner.id),
         "summary": summary(progress_repository.learner_summary(learner.id)),
         "categories": categories(progress_repository.learner_categories(learner.id)),
         "records": progress_repository.learner_records(learner.id, limit, offset),

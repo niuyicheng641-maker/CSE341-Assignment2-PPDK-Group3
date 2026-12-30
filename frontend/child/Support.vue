@@ -107,10 +107,11 @@ onBeforeUnmount(() => {
     <p v-if="offline || interrupted" class="notice" role="status">
       Connection lost. Stay here until you reconnect.
     </p>
-    <dialog ref="dialog" aria-labelledby="support-title" @cancel.prevent="closePanel">
+    <dialog ref="dialog" :class="{ resting }" aria-labelledby="support-title" @cancel.prevent="closePanel">
       <template v-if="resting">
+        <Picture name="Break" class="rest-picture" />
         <h2 id="support-title">Take a break</h2>
-        <p role="status">{{ seconds ? "I need a break." : "Come back when you’re ready." }}</p>
+        <p role="status">{{ seconds ? "Your place is saved." : "Come back when you’re ready." }}</p>
         <div class="clock" :style="{ '--left': seconds * 6 + 'deg' }">
           <b role="timer">{{ seconds }} s</b>
         </div>
@@ -152,7 +153,7 @@ nav svg { width:1.35em; height:1.35em; flex-shrink:0 }
 .notice { margin:0; padding:.4em; background:var(--fill); text-align:center; font-weight:800 }
 dialog { background:var(--paper); color:var(--text); text-align:center; border:2px solid var(--line); border-radius:1.4em;
   padding:1em; width:min(36em,96vw); max-width:96vw; max-height:94dvh; font:inherit; font-size:max(1em,18px); overscroll-behavior:contain }
-dialog::backdrop { background:#071e24ed }
+dialog::backdrop { background:#092e32b8; backdrop-filter:blur(5px) }
 dialog h2 { font:800 1.4em/1.15 Baloo,Nunito,sans-serif; margin-bottom:.45em }
 dialog p { margin:0 0 .75em; font-weight:800 }
 .phrase { background:var(--fill); padding:.55em; border-radius:.75em; color:var(--accent) }
@@ -175,4 +176,39 @@ dialog > button { margin:1em auto 0; width:100% }
 @media(max-height:540px) { .support { position:static } .choices { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 @media(forced-colors:active) { .support button[aria-pressed=true] { outline:4px double Highlight } }
 
+
+.support:not(.dark) { box-shadow:0 2px 15px #1e5e4110 }
+.support:not(.dark) .tools { padding-block:.7em }
+.support:not(.dark) nav a.router-link-active { background:var(--accent); color:white; box-shadow:none }
+.support:not(.dark) nav :is(button,a):hover { border-color:var(--accent) }
+.support .tools nav :is(a,button) { font-weight:850 }
+.support dialog { width:min(39em,95vw); padding:1.25em; box-shadow:0 24px 80px #072f3d44 }
+.support dialog.resting { width:min(26em,94vw) }
+.rest-picture { display:block; margin:auto; width:min(8em,18dvh) }
+.support dialog h2 { margin:0 0 .35em; font-size:1.7em }
+.support .phrase { font-size:1.12em; margin:0 0 .7em }
+.support .choices { gap:.75em }
+.support .choices button { padding:.42em; font-size:1.05em; gap:.24em }
+.support:not(.dark) .choices button { background:var(--tile,#f0f7fe); border-color:#c2d7db; border-radius:1.12em }
+.choices button:nth-child(1) { --tile:#ffefd9 }
+.choices button:nth-child(2) { --tile:#e4f4e9 }
+.choices button:nth-child(3) { --tile:#e6efff }
+.choices button:nth-child(4) { --tile:#dff5ff }
+.choices button:nth-child(5) { --tile:#f1ecff }
+.choices button:nth-child(6) { --tile:#edf6dc }
+.support .choices button.selected,.support .choices button:hover { border-color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent) }
+.choices .picture { width:clamp(75px,15dvh,150px) }
+.clock { margin:.85em auto; width:8em; height:8em }
+.clock b { font-family:Baloo,Nunito,sans-serif; font-size:1.7em; border:0 }
+@media(max-width:800px) {
+  .support .tools { padding:.45em }
+  .support dialog { padding:.72em }
+  .support .choices { gap:.5em }
+  .support .choices button { padding:.3em .1em; font-size:max(18px,1em) }
+  .support dialog h2 { font-size:1.38em }
+  .choices .picture { width:clamp(60px,11dvh,112px) }
+  .support dialog > button { margin:.65em 0 0 }
+}
+@media(max-height:650px) { .rest-picture { display:none } }
+@media(max-height:540px) { .support dialog { padding:.6em } .choices .picture { width:62px } }
 </style>

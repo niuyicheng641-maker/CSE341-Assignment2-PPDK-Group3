@@ -1,6 +1,6 @@
 <template>
   <main class="m4-page m4-report">
-    <div class="m4-page-head"><div><p class="m4-eyebrow">Learner report</p><h1>{{report?.learner.display_name ?? 'Learning report'}}</h1><p class="m4-muted">Recorded learning activity and progress.</p></div>
+    <div class="m4-page-head"><div><p class="m4-eyebrow">Learner report</p><h1>{{report?.learner.display_name ?? 'Learning report'}}</h1></div>
       <div class="m4-actions m4-no-print"><RouterLink class="m4-btn secondary" to="/dashboard">Back to dashboard</RouterLink><button class="m4-btn secondary" :disabled="!report || loading || exporting" @click="printReport">Print / PDF</button><button class="m4-btn" :disabled="!report || exporting || loading" @click="exportReport">{{exporting?'Exporting…':'Export CSV'}}</button></div>
     </div>
     <p v-if="error" class="m4-error" role="alert">{{error}}</p><p v-if="loading" role="status">Loading report…</p>
@@ -9,12 +9,26 @@
         <div class="m4-stat"><span>Completed attempts</span><strong>{{report.summary.completed}}</strong></div>
         <div class="m4-stat"><span>Average score</span><strong>{{score(report.summary.average_score)}}</strong></div>
         <div class="m4-stat"><span>Learning time</span><strong>{{duration(report.summary.duration_seconds)}}</strong></div>
-        <div class="m4-stat"><span>Reward points</span><strong>{{report.rewards?.available ? report.rewards.total_points : "—"}}</strong><small v-if="!report.rewards?.available">Reward module not connected</small></div>
+        <div class="m4-stat"><span>Garden stars</span><strong>{{report.rewards?.available ? report.rewards.total_points : "—"}}</strong><small v-if="!report.rewards?.available">No star data available</small></div>
       </section>
-      <CategoryChart :categories="report.categories" title="Learning categories"/>
-      <section v-if="report.rewards?.available" class="m4-panel"><h2>Achievements</h2><p v-if="!report.rewards.achievements.length" class="m4-muted">No achievements yet.</p><ul v-else><li v-for="(a,i) in report.rewards.achievements" :key="i">{{a}}</li></ul></section>
+      <div class="m4-report-grid">
+        <CategoryChart :categories="report.categories" title="Learning categories"/>
+        <section class="m4-panel earned" v-if="report.rewards?.available">
+          <div class="m4-section-head">
+            <h2>Garden badges</h2>
+            <span>{{ report.rewards.achievements.length }} earned</span>
+          </div>
+          <p v-if="!report.rewards.achievements.length" class="m4-muted">Complete a Play &amp; learn activity to earn a badge.</p>
+          <ul v-else>
+            <li v-for="name in report.rewards.achievements" :key="name">
+              <Picture :name="badgePicture(name)" /><span>{{ name }}</span>
+            </li>
+          </ul>
+          <p class="m4-muted badge-note">Each activity earns one badge across all levels. Count the dots records practice only.</p>
+        </section>
+      </div>
       <section class="m4-panel">
-        <h2>Activity records</h2><p class="m4-muted">Showing {{report.summary.completed ? offset+1 : 0}}–{{offset+report.records.length}} of {{report.summary.completed}} attempts.<span class="m4-no-print"> CSV exports all available records; print includes this page.</span></p>
+        <h2>Activity records</h2><p class="m4-muted">Showing {{report.summary.completed ? offset+1 : 0}}–{{offset+report.records.length}} of {{report.summary.completed}} attempts.<span class="m4-no-print"> CSV includes all records. Print includes this page.</span></p>
         <ResultTable :records="report.records"/>
         <div class="m4-pagination m4-no-print"><button class="m4-btn secondary" :disabled="offset===0 || loading" @click="load(Math.max(0,offset-20))">Previous</button><button class="m4-btn secondary" :disabled="offset+20>=report.summary.completed || loading" @click="load(offset+20)">Next</button></div>
       </section>
@@ -23,6 +37,8 @@
   </main>
 </template>
 <script setup lang="ts">
+import Picture from "../../child/Picture.vue";
+import { badgePicture } from "../../garden/collection";
 import { computed,ref,watch } from "vue";
 import { RouterLink,useRoute } from "vue-router";
 import { dashboardApi } from "../api/dashboardApi";

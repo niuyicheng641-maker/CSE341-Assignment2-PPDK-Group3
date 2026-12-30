@@ -12,8 +12,20 @@
             {{ report.summary.completed }} {{ report.summary.completed === 1 ? 'activity' : 'activities' }} finished!
           </h2>
           <h2 v-else>Ready to start?</h2>
+          <p v-if="report.rewards?.available && report.rewards.total_points" class="star-total">
+            <span aria-hidden="true">★</span> {{ report.rewards.total_points }}
+            {{ report.rewards.total_points === 1 ? "star" : "stars" }} earned
+          </p>
           <RouterLink class="m4-btn" to="/activities">Play &amp; learn</RouterLink>
         </div>
+      </section>
+      <section v-if="report.rewards?.achievements.length" class="awards" aria-labelledby="badges">
+        <h2 id="badges">My badges</h2>
+        <ul>
+          <li v-for="name in report.rewards.achievements" :key="name">
+            <Picture :name="badgePicture(name)" /><strong>{{ name }}</strong>
+          </li>
+        </ul>
       </section>
       <section v-if="finished.length" aria-labelledby="practised">
         <h2 id="practised">I practised</h2>
@@ -42,6 +54,7 @@
   </main>
 </template>
 <script setup lang="ts">
+import { badgePicture } from "../../garden/collection";
 import Picture from "../../child/Picture.vue";
 import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
@@ -75,7 +88,7 @@ watch(lastSynchronized, () => { if (online.value) void load(0); });
 
 <style scoped>
 .m4-page { max-width:1000px; margin:auto; font-family:Nunito,sans-serif; min-width:0; grid-template-columns:minmax(0,1fr) }
-.milestone, .practised li { border:2px solid var(--border); border-radius:1.2em; display:flex; align-items:center; gap:1em; padding:1em; background:var(--surface) }
+.milestone, .practised li, .awards li { border:2px solid var(--border); border-radius:1.2em; display:flex; align-items:center; gap:1em; padding:1em; background:var(--surface) }
 .milestone { background:var(--tint); gap:1.5em }
 .milestone .picture { width:min(24vw,160px) }
 .milestone h2 { font:800 1.6em/1.1 Baloo,Nunito,sans-serif }
@@ -86,4 +99,11 @@ watch(lastSynchronized, () => { if (online.value) void load(0); });
 summary { cursor:pointer; padding:.7em 0; font-weight:800; min-height:48px }
 details > * { margin-bottom:1em }
 @media(max-width:520px) { .milestone { flex-direction:column; text-align:center; gap:.6em } .milestone h2 { font-size:1.25em } }
+.star-total { font-size:1.2em; font-weight:850 }
+.star-total span { color:#9b5500; font-size:1.25em }
+.high-contrast .star-total span { color:var(--accent) }
+.awards ul { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:.7em }
+.awards li { background:#fff5d3; border-color:#edcf78; padding:.4em 1em .4em .5em; border-radius:1em }
+.high-contrast .awards li { background:var(--tint); border-color:var(--border) }
+.awards .picture { width:3em }
 </style>

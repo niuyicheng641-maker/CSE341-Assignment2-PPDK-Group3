@@ -1,5 +1,6 @@
 """ORM operations only. Authorization and validation belong to the services."""
-from django.db.models import Avg, Count, Sum, Max
+from django.db.models import Avg, Count, Sum, Max, OuterRef, Subquery
+from models.learning import Activity, Reward
 from models.progress import Progress
 
 def get_or_create_completion(completion_id, learner_id, fields):
@@ -21,7 +22,12 @@ def learner_categories(learner_id):
                 average_score=Avg("score"), duration_seconds=Sum("duration_seconds")))
 
 def learner_records(learner_id, limit=100, offset=0):
-    return list(Progress.objects.filter(learner_id=learner_id)[offset:offset+limit])
+    title = Activity.objects.filter(code=OuterRef("activity_id")).values("title")
+    stars = Reward.objects.filter(attempt_id=OuterRef("completion_id"),
+                                  attempt__learner_id=learner_id).values("stars")
+    return list(Progress.objects.filter(learner_id=learner_id).annotate(
+        activity_title=Subquery(title[:1]), stars=Subquery(stars[:1])
+    )[offset:offset+limit])
 
 def teacher_summaries(teacher_id):
     return list(Progress.objects.filter(learner__teacher_id=teacher_id).order_by("learner_id")

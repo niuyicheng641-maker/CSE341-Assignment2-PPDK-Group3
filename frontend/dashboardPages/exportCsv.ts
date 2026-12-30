@@ -8,12 +8,12 @@ export function csvCell(value: unknown): string {
 }
 export function reportCsv(report: LearnerReport, records: ProgressRecord[]): string {
   const rows: unknown[][] = [
-    ["Learner ID","Learner", "Completed attempts","Average score (%)","Learning duration (seconds)","Reward points"],
-    [report.learner.id,report.learner.display_name,report.summary.completed,report.summary.average_score,report.summary.duration_seconds,report.rewards?.available?report.rewards.total_points:"Not connected"],
+    ["Learner ID","Learner", "Completed attempts","Average score (%)","Learning duration (seconds)","Garden stars","Badges"],
+    [report.learner.id,report.learner.display_name,report.summary.completed,report.summary.average_score,report.summary.duration_seconds,report.rewards?.available?report.rewards.total_points:"Unavailable",report.rewards?.achievements.join(", ")],
     [], ["Category","Completed","Average score (%)","Duration (seconds)"],
     ...report.categories.map(c => [c.label,c.completed,c.average_score,c.duration_seconds]),
-    [], ["Completion ID","Activity ID","Category","Status","Score (%)","Duration (seconds)","Completed at","Received at"],
-    ...records.map(r=>[r.completion_id,r.activity_id,r.category,r.status,r.score,r.duration_seconds,r.completed_at,r.received_at]),
+    [], ["Completion ID","Activity ID","Category","Status","Score (%)","Duration (seconds)","Completed at","Received at","Activity title","Garden stars"],
+    ...records.map(r=>[r.completion_id,r.activity_id,r.category,r.status,r.score,r.duration_seconds,r.completed_at,r.received_at,r.activity_title ?? (r.activity_id==="member4-practice-counting"?"Count the dots":""),r.stars]),
   ];
   return "\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
 }

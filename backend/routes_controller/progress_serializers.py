@@ -16,6 +16,8 @@ class CompletionSerializer(serializers.Serializer):
 
 class RecordSerializer(CompletionSerializer):
     received_at = serializers.DateTimeField(read_only=True)
+    activity_title = serializers.CharField(read_only=True, allow_null=True)
+    stars = serializers.IntegerField(read_only=True, allow_null=True)
 
 class PageSerializer(serializers.Serializer):
     limit = serializers.IntegerField(min_value=1, max_value=100, default=100)

@@ -105,28 +105,6 @@
   color: var(--paper);
   border-color: var(--accent);
 }
-.garden .hero {
-  background: linear-gradient(110deg, #e1f6ff, #bce8fd);
-  border-radius: 30px;
-  overflow: hidden;
-  position: relative;
-  padding: 1.55em 2em;
-  min-height: 154px;
-  display: flex;
-  align-items: center;
-}
-.garden .hero img {
-  position: absolute;
-  right: 0;
-  bottom: -13%;
-  height: 127%;
-  mask-image: linear-gradient(90deg, transparent, #000 25%);
-}
-.garden .hero > div {
-  position: relative;
-  z-index: 1;
-  max-width: 64%;
-}
 .garden h1,
 .garden h2,
 .garden .cardtext b {
@@ -138,19 +116,8 @@
   overflow-wrap: anywhere;
   margin: 0;
 }
-.garden .hero h1 {
-  font-size: 2.15em;
-}
 .garden p {
   margin: 0.35em 0;
-}
-.garden .hero p {
-  margin: 0.25em 0 0;
-  font-weight: 700;
-}
-.garden.contrast .hero {
-  background: var(--paper);
-  border: 2px solid var(--line);
 }
 .garden .toolbar {
   margin: 1em 0;
@@ -432,7 +399,7 @@
   margin-top: 1em;
   border-radius: 22px;
 }
-.garden .new-badge img {
+.garden .new-badge .reward-art {
   width: 74px;
 }
 @keyframes bloom {
@@ -464,17 +431,6 @@
   .garden .medals {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .garden .hero img {
-    height: auto;
-    width: 47%;
-    bottom: 0;
-  }
-  .garden .hero {
-    padding: 1em 1.3em;
-  }
-  .garden .hero > div {
-    max-width: 58%;
-  }
 }
 @media (max-width: 720px) {
   .garden .nav {
@@ -495,20 +451,6 @@
   .garden .cards,
   .garden .medals {
     gap: 14px;
-  }
-  .garden .hero {
-    min-height: 130px;
-    padding: 1em;
-  }
-  .garden .hero h1 {
-    font-size: 1.5em;
-  }
-  .garden .hero img {
-    width: 51%;
-    right: -6%;
-  }
-  .garden .hero p {
-    font-size: 0.8em;
   }
   .garden .cardtext {
     padding: 0.65em;
@@ -533,9 +475,6 @@
   }
   .garden .nav {
     gap: 8px;
-  }
-  .garden .brand {
-    font-size: 1.15em;
   }
   .garden .choices {
     grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
@@ -588,12 +527,6 @@
   .garden .cards {
     grid-template-columns: 1fr;
   }
-  .garden .hero img {
-    display: none;
-  }
-  .garden .hero > div {
-    max-width: none;
-  }
 }
 @media (max-width: 720px) {
   .garden .choices.compact {
@@ -613,9 +546,4 @@
   }
 }
 @media (min-width: 961px) {
-  .garden .hero img {
-    height: 116%;
-    width: auto;
-    bottom: -13%;
-  }
 }

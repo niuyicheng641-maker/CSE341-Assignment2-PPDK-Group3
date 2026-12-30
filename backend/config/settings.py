@@ -1,9 +1,4 @@
-"""Settings for the PPDK Digital Learning Platform backend.
-
-Only the User Login Module is configured here. The package layout follows
-Assignment 1: routes_controller -> services/loginService -> repository -> models,
-with migrations in database/schema and fixtures in database/seed.
-"""
+"""Common settings for the integrated Learning Garden. Use config.cloud on Vercel."""
 import os
 import sys
 from pathlib import Path
@@ -109,3 +104,6 @@ REST_FRAMEWORK = {
     "UNAUTHENTICATED_USER": None,
     "EXCEPTION_HANDLER": "middleware.exceptions.login_exception_handler",
 }
+
+# The reports read existing Garden awards. A progress upload never grants stars.
+MEMBER1_REWARD_REPORT_PROVIDER = "services.rewardService.rules.report"

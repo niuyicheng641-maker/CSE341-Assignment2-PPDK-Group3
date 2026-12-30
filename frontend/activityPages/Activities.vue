@@ -6,7 +6,7 @@ import { useActivityClock } from "../child/useActivityClock";
 import { quietMode } from "../child/support";
 import Picture from "../child/Picture.vue";
 import Icon from "../garden/Icon.vue";
-import { badge, difficulty, group, image, tile } from "../garden/collection";
+import { badge, difficulty, group, tile, lessonArt as artwork } from "../garden/collection";
 import Result from "../rewardPages/Result.vue";
 import {
   request,
@@ -30,7 +30,6 @@ const level = ref(1),
   shelf = ref(false),
   reduced = ref(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const done = ref<string[]>([]);
-const artwork = ["flower", "book", "count", "shapes", "speak", "wash", "friends", "letters"];
 const levels = ["Start", "Practise", "Challenge"];
 const visible = computed(() =>
   exercises.value.filter((e) => difficulty(e.code) === level.value),
@@ -296,8 +295,12 @@ function next() {
         <button v-if="current || shelf" class="back" @click="home">
           <Icon name="back" /> Activities
         </button>
-        <div v-else class="brand">
-          <img src="../garden/art/sprout.svg" alt="" />Learning Garden
+        <div v-else class="library-title">
+          <Picture name="book" />
+          <div>
+            <h1>Play &amp; learn</h1>
+            <p>Choose a level, then a picture.</p>
+          </div>
         </div>
         <div class="tools">
           <strong class="bank" title="Saved stars"
@@ -335,13 +338,6 @@ function next() {
         </button>
       </div>
       <template v-if="!current && !shelf">
-        <div class="hero">
-          <div>
-            <h1>Hello, {{ login.activeLearner?.display_name }}!</h1>
-            <p>What would you like to learn today?</p>
-          </div>
-          <Picture name="flower" class="garden-host" />
-        </div>
         <div class="toolbar">
           <div role="group" aria-label="Difficulty" class="levels">
             <button
@@ -425,7 +421,7 @@ function next() {
       <Result
         v-else-if="current && finished"
         :badge="freshBadge"
-        :picture="image(current.code)"
+        :picture="artwork[tile(current.code)] ?? 'flower'"
         :stars="receipt?.stars ?? estimate"
         :saved="!!receipt"
         :score="score"
@@ -502,9 +498,16 @@ function next() {
 </template>
 
 <style scoped>
-.hero .garden-host { width:clamp(75px,11vw,118px); margin-left:auto; margin-right:5% }
-.garden .hero { min-height:0; padding-block:.5em }
-@media(max-width:570px) { .hero .garden-host { display:none } .garden .hero > div { max-width:100% } }
+.library-title { display:flex; gap:.7em; align-items:center }
+.library-title .picture { width:3em }
+.garden .library-title h1 { font-size:1.6em; line-height:1.13 }
+.garden .library-title p { color:var(--muted); margin:.15em 0 0; font-size:max(.88em,16px); font-weight:750 }
+.garden .stage > .toolbar:first-child { margin-top:0 }
+@media(max-width:570px) {
+  .library-title .picture { display:none }
+  .library-title { text-align:center }
+  .garden .library-title h1 { font-size:1.3em }
+}
 .illustration .lesson-art { position:absolute; height:98% }
 article .lesson-art { width:min(100%,120px) }
 </style>

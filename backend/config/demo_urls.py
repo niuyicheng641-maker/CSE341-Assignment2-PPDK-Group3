@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[2] / 'frontend' / 'dist'
 @never_cache
 def shell(request):
     html = (root / 'index.html').read_text(encoding='utf-8')
-    return HttpResponse(html.replace('<title>', '<title>Garden V2 | ', 1))
+    return HttpResponse(html)
 
 
 urlpatterns = [*api_routes,

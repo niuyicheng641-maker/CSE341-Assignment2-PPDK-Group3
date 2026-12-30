@@ -126,7 +126,10 @@ class Member4Tests(APITestCase):
         self.assertEqual(report.data["summary"]["completed"],2)
         self.assertEqual(len(report.data["records"]),1)
         self.assertEqual(report.data["offset"],1)
-        self.assertFalse(report.data["rewards"]["available"])
+        self.assertEqual(report.data["rewards"], {"available": True, "total_points": 0, "achievements": []})
+        with self.settings(MEMBER1_REWARD_REPORT_PROVIDER=None):
+            standalone = self.client.get("/api/dashboard/learner/1/report", **self.auth(teacher))
+            self.assertFalse(standalone.data["rewards"]["available"])
         self.assertEqual(self.client.get("/api/dashboard/learner/1/report?limit=0",**self.auth(teacher)).status_code,400)
         other=Teacher(username="other_teacher");other.set_password("Example@12345");other.save()
         other_token=self.login("other_teacher","Example@12345")
@@ -169,7 +172,7 @@ class Member4Tests(APITestCase):
         teacher=self.login()
         reader=Mock(return_value={"total_points":7,"achievements":["Sample badge"]})
         with override_settings(MEMBER1_REWARD_REPORT_PROVIDER="member1.test_reader"):
-            with patch("services.dashboardService.reward_adapter.import_string",return_value=reader):
+            with patch("services.rewardService.reporting.import_string",return_value=reader):
                 result=self.client.get("/api/dashboard/learner/1/report",**self.auth(teacher))
                 self.assertEqual(result.status_code,200)
                 self.assertEqual(result.data["rewards"],{"available":True,"total_points":7,"achievements":["Sample badge"]})

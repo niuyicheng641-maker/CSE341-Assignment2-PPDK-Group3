@@ -24,7 +24,10 @@ body { margin: 0; }
   --radius: 1rem;
   --space: clamp(1rem, 3vw, 2rem);
 
-  max-width: 86rem;
+  width: 100%;
+  max-width: 78rem;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 650;
   min-height: 100vh;
   margin-inline: auto;
   padding: var(--space);
@@ -34,6 +37,7 @@ body { margin: 0; }
 
 .learner-display {
   min-height:calc(100dvh - 78px);
+  padding:clamp(14px, 2.5vw, 30px);
   font-size: max(1rem, var(--learner-font, 1.125rem));
 }
 

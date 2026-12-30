@@ -30,6 +30,9 @@ class LearningTests(APITestCase):
                           answers=[[s['correct']] for s in row['steps']])
             self.assertEqual(r.data['stars'], 3)
         self.assertEqual(self.client.get('/api/activities').data['stars'], 3*len(rows))
+        badges = self.client.get("/api/progress/me").data["rewards"]["achievements"]
+        self.assertEqual(len(badges), 8)
+        self.assertEqual(badges[-1], "Garden Champion")
 
     def test_extension(self):
         a = Activity.objects.get(pk='02-count')
@@ -37,6 +40,35 @@ class LearningTests(APITestCase):
         a.save(force_insert=True)
         self.assertEqual(self.send(activity_id=a.pk).data['stars'],3)
         self.assertEqual(self.send(attempt_id=str(uuid.uuid4())).data['balance'],6)
+
+    def test_first_letters_can_be_added_to_six_existing_activities_as_data(self):
+        # Use the same fixture rows and API as the classroom, inside this test database.
+        added = list(Activity.objects.filter(title="First letters").order_by("code"))
+        self.assertEqual(len(added), 3)
+        Activity.objects.filter(pk__in=[item.pk for item in added]).delete()
+
+        def catalogue():
+            response = self.client.get("/api/activities")
+            self.assertEqual(response.status_code, 200)
+            return {row["code"]: row for row in response.data["activities"]}
+
+        original = catalogue()
+        self.assertEqual(len(original), 18)
+        self.assertEqual(len({row["title"] for row in original.values()}), 6)
+        Activity.objects.bulk_create(added)
+        extended = catalogue()
+        self.assertEqual(len(extended), 21)
+        self.assertEqual(len({row["title"] for row in extended.values()}), 7)
+        self.assertEqual({code: extended[code] for code in original}, original)
+        for exercise in added:
+            row = extended[exercise.pk]
+            result = self.send(
+                activity_id=exercise.pk, attempt_id=str(uuid.uuid4()),
+                answers=[[step["correct"]] for step in row["steps"]],
+            )
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(result.data["stars"], 3)
+        self.assertEqual(self.send().data["stars"], 3)
 
     def test_retry(self):
         self.assertTrue(self.send().data['created'])
@@ -109,3 +141,41 @@ class LearningTests(APITestCase):
         for key in ["01-words", "02-count", "03-shapes", "04-talk", "05-wash", "06-friends", "07-first"]:
             self.assertIn(key+'-l2',codes)
             self.assertIn(key+'-l3',codes)
+
+
+    def test_awards_in_both_reports_are_scoped_and_replay_safe(self):
+        for _ in range(2):
+            self.assertEqual(self.send(answers=[[0, 1], [2], [0]], duration_seconds=17).status_code, 200)
+        own = self.client.get("/api/progress/me").data
+        self.assertEqual(own["rewards"], {"available": True, "total_points": 2, "achievements": ["Number Star"]})
+        self.assertEqual(own["records"][0]["stars"], 2)
+        self.assertEqual(own["records"][0]["activity_title"], "Count together")
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + self.teacher["access"])
+        teacher = self.client.get("/api/dashboard/learner/1/report").data
+        self.assertEqual(own["rewards"], teacher["rewards"])
+        self.assertEqual(own["records"], teacher["records"])
+        other = self.client.get("/api/dashboard/learner/2/report").data
+        self.assertEqual(other["rewards"], {"available": True, "total_points": 0, "achievements": []})
+
+    def test_different_levels_earn_stars_once_per_attempt_and_one_badge_per_family(self):
+        for code in ["02-count", "02-count-l2", "02-count-l3"]:
+            activity = Activity.objects.get(pk=code)
+            response = self.send(attempt_id=str(uuid.uuid4()), activity_id=code,
+                                 answers=[[step["correct"]] for step in activity.steps])
+            self.assertEqual(response.status_code, 200)
+        awards = self.client.get("/api/progress/me").data["rewards"]
+        self.assertEqual(awards["total_points"], 9)
+        self.assertEqual(awards["achievements"], ["Number Star"])
+
+    def test_garden_requires_a_graded_answer_and_safe_completion_id(self):
+        from django.utils import timezone
+        data = dict(completion_id=self.data["attempt_id"], activity_id="02-count", learner_id=1,
+                    category="mathematics", score=100, duration_seconds=10,
+                    completed_at=timezone.now().isoformat())
+        self.assertEqual(self.client.post("/api/progress", data, format="json").status_code, 400)
+        data["activity_id"] = "member4-practice-counting"
+        self.assertIn(self.client.post("/api/progress", data, format="json").status_code, [200, 201])
+        self.assertEqual(self.send().status_code, 400)
+        self.assertFalse(Attempt.objects.exists())
+        self.assertFalse(Reward.objects.exists())
+        self.assertEqual(self.client.get("/api/progress/me").data["rewards"]["total_points"], 0)

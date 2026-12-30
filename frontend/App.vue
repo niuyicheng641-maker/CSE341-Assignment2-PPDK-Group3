@@ -20,7 +20,8 @@
     :style="preferences ? { '--learner-font': `${preferences.font_size / 16}rem` } : undefined"
   >
     <header v-if="!preferences" class="app-header">
-      <p class="app-title">PPDK Digital Learning Platform</p>
+      <p class="app-title"><img src="./garden/art/sprout.svg" alt="">Learning Garden</p>
+      <span class="app-caption">Teacher workspace</span>
     </header>
     <RouterView v-slot="{ Component }">
       <component :is="Component" id="main-content" tabindex="-1" />

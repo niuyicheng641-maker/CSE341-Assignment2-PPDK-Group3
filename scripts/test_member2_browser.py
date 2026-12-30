@@ -60,6 +60,12 @@ with sync_playwright() as pw:
     if button("Quiet").get_attribute("aria-pressed") == "false":
         button("Quiet").tap()
     link("Play & learn").tap()
+    expect(page.get_by_role("heading", name="Play & learn", exact=True)).to_be_visible()
+    expect(page.get_by_text("Learning Garden", exact=True)).to_have_count(1)
+    page.locator('.cards [data-art="2"]').wait_for()
+    for width in (320, 768, 1024, 390):
+        page.set_viewport_size({"width": width, "height": 844})
+        check_size(".garden .cards button, .garden .tools button, .garden .levels button")
     page.locator('.cards [data-art="2"]').tap()
     expect(button("Listen")).to_have_count(0)
     page.locator(".garden .choices button").nth(1).tap()
@@ -76,11 +82,15 @@ with sync_playwright() as pw:
         button("Finish").tap()
     receipt = result.value.json()
     assert receipt["stars"] == 3, receipt
+    expect(page.get_by_text("Stars saved", exact=True)).to_be_visible()
+    if page.locator(".new-badge").count():
+        expect(page.locator(".new-badge .sheet-garden")).to_be_visible()
     link("Home").tap()
     with page.expect_response("**/api/progress/me*") as progress:
         link("My progress").tap()
     assert receipt["attempt_id"] in progress.value.text()
     expect(page.locator(".practised")).to_contain_text("Mathematics")
+    expect(page.locator(".awards")).to_contain_text("Number Star")
     page.get_by_text("View detailed results").click()
     expect(page.locator(".m4-stats")).to_be_visible()
     page.set_viewport_size({"width": 1024, "height": 768})

@@ -42,3 +42,19 @@ test("unknown redirect is not a valid acknowledgement",()=>assert.equal(classify
 test("CSV export escapes spreadsheet formulas and commas",()=>{
   assert.equal(csvCell("=1+1"),"\"'=1+1\"");assert.equal(csvCell('a,b"c'),'"a,b""c"');
 });
+
+
+test("CSV keeps scoped stars, title and badges and distinguishes ungraded practice", async () => {
+  const { reportCsv } = await import("../dashboardPages/exportCsv.ts");
+  const data = {
+    learner: {id: 2, display_name: "Siti"}, summary: {completed: 2, average_score: 67, duration_seconds: 31},
+    categories: [], rewards: {available: true, total_points: 2, achievements: ["Number Star"]}
+  };
+  const csv = reportCsv(data as any, [
+    {completion_id: "first", activity_title: "Count together", stars: 2},
+    {completion_id: "second", activity_id: "member4-practice-counting"}
+  ] as any);
+  assert.ok(csv.includes('"2","Number Star"'));
+  assert.ok(csv.includes('"Count together","2"'));
+  assert.ok(csv.includes('"Count the dots",""'));
+});

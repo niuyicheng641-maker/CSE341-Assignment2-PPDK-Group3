@@ -233,3 +233,11 @@ frontend/PPDK-Garden-Preview.html
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+
+.vercel/
+.env.*
+!.env.example
+*.sqlite3-*
+*.sqlite3.*
+
+.classroom-venv/

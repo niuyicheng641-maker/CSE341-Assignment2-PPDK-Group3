@@ -6,6 +6,7 @@ import router from "./router";
 import "./widgets/platform.css";
 import "./loginPages/styles.css";
 import "./progressPages/member4.css";
+import "./widgets/classroom.css";
 import { initializeProgressSync } from "./progressPages/offline/sync";
 
 const app = createApp(App);

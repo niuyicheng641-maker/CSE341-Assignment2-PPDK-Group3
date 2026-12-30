@@ -1,8 +1,12 @@
 # Member 2 · Child interface and system integration
 
+[Integrated classroom](https://ppdk-learning-garden-g3.vercel.app/login) · [Project README](../README.md) · [Screenshots](screenshots/README.md) · [Checks](testing/README.md)
+
 ## Run locally
 
-From the repository root on Windows with Python 3.12 and Node 22. Use a clean checkout. Load the fictional fixtures only once on a fresh database.
+For the extracted submission ZIP on Windows, run `START-CLASSROOM.cmd` and use the address it prints. On the first run it creates a separate local database and may need the internet to install dependencies. The included frontend is already built. For source development use the commands below.
+
+From the repository root on Windows with Python 3.12 and Node.js 24. Use a clean checkout. Load the fictional fixtures only once on a fresh database.
 
 ```powershell
 python -m venv .venv
@@ -16,7 +20,7 @@ Set-Location ..
 .\.venv\Scripts\python backend/manage.py runserver 127.0.0.1:8046 --settings=config.demo --noreload
 ```
 
-Open http://127.0.0.1:8046/login. The fictional teacher account is `teacher1` with password `Teach@12345`. Keep this demo on localhost. Rebuild after changing Vue files.
+For the manual setup open http://127.0.0.1:8046/login. The fictional teacher account is `teacher1` with password `Teach@12345`. Keep this demo on localhost. Rebuild after changing Vue files.
 
 ## Finding the child screens
 
@@ -29,7 +33,7 @@ A green **Signed in as Cikgu Aisyah** message means the demo login succeeded. Th
 
 Select Siti for the [colourful home](member2/tablet.png) or Aiman for the [high contrast home](member2/home.png).
 
-## Demonstration · about 90 seconds
+## Short live demonstration
 
 1. Sign in and use the first green classroom button. Tap Siti for the standard theme or Aiman for high contrast. The server changes the teacher session to a learner session. Point out the four large choices and the saved display preferences.
 2. Press **Talk**. Choose **Help** and **Repeat**. Show the message to the teacher. If speech is enabled and a voice is available the browser also speaks it. Turn **Quiet** on and repeat. Messages remain visible. These requests never enter the grading API.
@@ -48,6 +52,10 @@ Select Siti for the [colourful home](member2/tablet.png) or Aiman for the [high 
 Member 3 supplied login, roles and learner preferences. Member 1 supplied the Garden activities, reward logic and original artwork. Member 2 added the new illustration set and simplified learner progress view. Member 4 supplied progress storage, counting, offline queue and teacher reports. Member 2 connected the routes and migrations, adapted avatar entry, added the child home and support tools, and connected graded results to reports.
 
 Garden time is elapsed seconds excluding explicit breaks. Scores are converted from first-try correct answers to percentages. Existing historical attempts are not backfilled. Offline support applies to loaded activities. Login and fresh route verification need a connection. AAC shows requests locally without sending messages.
+
+The local integration connects [the Garden reward reader](../backend/services/rewardService/reporting.py) to both reports. Grading and storage share the original attempt ID. Badge names come from [one catalogue](../database/garden_badges.json). The three levels of an activity count toward the same badge. Count the dots is additional practice without Garden stars.
+
+[Current activity picker](member2/catalogue.png) · [Teacher report](member2/teacher-report.png) · [Hosting instructions](deployment.md)
 
 ## Reproduce the checks
 
@@ -73,11 +81,11 @@ The [recorded measurements](member2/quality.json) came from a local Chrome run u
 | Usability | Select a [learner picture](member2/avatars.png) and compare [phone](member2/phone.png) with [tablet](member2/tablet.png). | Four large destinations, consistent picture and name, and teacher controls tucked under Teacher tools. The selected controls passed the 44 CSS pixel minimum in both dimensions. |
 | Accessibility | Compare the [standard board](member2/tablet-talk.png) with [high contrast](member2/aac.png). Use Enter and Escape, then ask for Help in Quiet mode. | The message stays visible with sound off. Escape returns focus to Talk. The browser tests also check the layout at 28 px. |
 | Reliability | Open [Count together](member2/activities.png), disconnect, try Home and use Talk, then finish offline. Reconnect. | The exercise remained open. One pending attempt became one matching [progress](member2/progress.png) record, with zero pending after sync. One question required a retry, giving 2/3 first-try answers and 67%. |
-| Performance | Prepare the audio context when an exercise starts. Measure the answer event through to the selected state at the next animation frame and to the oscillator start call. | Median 5.35 ms and maximum 14.8 ms to the frame callback. Median 0.4 ms and maximum 12.2 ms to audio scheduling. These are browser timings. Screen presentation and physical speaker latency require separate measurement. |
+| Performance | Prepare the audio context when an exercise starts. Measure the answer event through to the selected state at the next animation frame and to the oscillator start call. | Median 9.5 ms and maximum 11.2 ms to the frame callback. Median 0.3 ms and maximum 2.5 ms to audio scheduling. These are browser timings. Screen presentation and physical speaker latency require separate measurement. |
 | Extensibility | Open the backend test named test_extension in test_learning.py. | A new exercise saved with a distinct code and the original both returned rewards using the same API. The catalogue has a fallback picture for unfamiliar activity codes. |
 | Security and integrity | Show test_scope and test_progress_bridge. | A different learner ID and a teacher submission were denied. Replaying a valid completion produced one record across learner and teacher reports. |
 
-The automated scan used axe-core 4.14.1 with WCAG 2.0 and 2.1 A and AA tags on seven screens. It reported zero violations. The scan flagged contrast for manual review on the login and avatar screens. At 1024 ? 768, sampled sky colors gave 5.08 to 1 for the small welcome text and 3.96 to 1 for the large bold green title. The dark avatar name against the pale blue tile was 9.06 to 1. These are spot checks. These results are limited to the screens and states tested. They do not certify conformance or replace testing with learners.
+The automated scan used axe-core 4.14.1 with WCAG 2.0 and 2.1 A and AA tags on seven screens. It reported zero automatic violations and flagged the login, avatar and progress screens for colour review. A follow-up [contrast spot check](member2/contrast-readings.json) compared computed foreground colours with the most frequent non-foreground pixel in three sampled rows at 1024 × 768. The small welcome label reached 5.12 to 1, the large green title reached 3.96 to 1 and the decorative progress star against Aiman’s dark background reached 12.85 to 1. The number of stars is also written in text. These samples cover one viewport. They do not certify conformance or replace tests with learners.
 
 ### Design decisions
 

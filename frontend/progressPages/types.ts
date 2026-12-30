@@ -23,7 +23,11 @@ export interface CompletionPayload extends Omit<ActivityResult, "activity_id"> {
   learner_id: number;
   status: "completed";
 }
-export interface ProgressRecord extends CompletionPayload { received_at: string }
+export interface ProgressRecord extends CompletionPayload {
+  received_at: string;
+  activity_title?: string | null;
+  stars?: number | null;
+}
 export interface ProgressSummary {
   completed: number;
   average_score: number | null;
