@@ -2,7 +2,7 @@
   <main class="m4-page m4-dashboard">
     <div class="m4-page-head">
       <div><h1>Learning dashboard</h1><p class="m4-muted">Choose a learner to see their activities, stars and saved settings.</p></div>
-      <div class="m4-actions"><button class="m4-btn secondary" @click="load" :disabled="loading">Refresh</button><RouterLink class="m4-btn secondary" to="/login">Teacher account</RouterLink></div>
+      <div class="m4-actions"><button class="m4-btn secondary" @click="load" :disabled="loading">Refresh</button><RouterLink class="m4-btn secondary" to="/login">← Back to classroom</RouterLink></div>
     </div>
     <p v-if="error" class="m4-error" role="alert">{{error}}</p><p v-if="loading" role="status">Loading dashboard…</p>
     <template v-if="data">

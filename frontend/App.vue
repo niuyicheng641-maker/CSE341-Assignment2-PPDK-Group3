@@ -4,7 +4,11 @@
   <RouterView v-if="route.name === 'activities'" />
   <div v-else-if="['teacher-login','avatar-selection'].includes(String(route.name))" class="welcome" :class="{profiles: route.name === 'avatar-selection'}">
     <div class="welcome-frame">
-      <header class="brand"><img src="./garden/art/sprout.svg" alt="">PPDK <span>Digital Learning Platform</span></header>
+      <header class="brand">
+        <RouterLink class="brand-link" :to="store.role === 'child' ? '/home' : '/login'" :aria-label="store.role === 'child' ? 'Learning Garden home' : 'Teacher sign in and classroom'">
+          <img src="./garden/art/sprout.svg" alt="">PPDK <span>Digital Learning Platform</span>
+        </RouterLink>
+      </header>
       <div class="welcome-layout">
         <section class="welcome-art" aria-hidden="true">
           <div class="intro"><div class="eyebrow">Welcome to</div><h1>Learning <em>Garden</em></h1></div>
@@ -20,7 +24,7 @@
     :style="preferences ? { '--learner-font': `${preferences.font_size / 16}rem` } : undefined"
   >
     <header v-if="!preferences" class="app-header">
-      <p class="app-title"><img src="./garden/art/sprout.svg" alt="">Learning Garden</p>
+      <RouterLink class="app-title" to="/dashboard" aria-label="Learning dashboard"><img src="./garden/art/sprout.svg" alt="">Learning Garden</RouterLink>
       <span class="app-caption">Teacher workspace</span>
     </header>
     <RouterView v-slot="{ Component }">
@@ -34,7 +38,7 @@ import Support from "./child/Support.vue";
 import "./garden/base.css";
 import "./garden/teacher.css";
 import { computed, watch } from "vue";
-import { RouterView, useRoute } from "vue-router";
+import { RouterLink, RouterView, useRoute } from "vue-router";
 import { useLoginStore } from "./loginPages";
 
 const route = useRoute();

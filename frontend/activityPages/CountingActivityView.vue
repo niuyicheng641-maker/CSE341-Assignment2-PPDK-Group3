@@ -2,7 +2,7 @@
   <main class="m4-page counting-page">
     <header class="m4-page-head">
       <h1>Count the dots</h1>
-      <RouterLink class="m4-btn secondary" to="/home">Learner home</RouterLink>
+      <RouterLink class="m4-btn secondary" to="/home">Back</RouterLink>
     </header>
     <SyncStatus />
 

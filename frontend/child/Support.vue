@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
   <div class="support" :class="{ dark: prefs?.high_contrast }"
        :style="{ fontSize: Math.max(16, prefs?.font_size ?? 18) + 'px' }">
     <div class="tools">
-      <div class="brand"><img src="../garden/art/sprout.svg" alt="" />Learning Garden</div>
+      <RouterLink class="brand brand-home" to="/home" aria-label="Learning Garden home"><img src="../garden/art/sprout.svg" alt="" />Learning Garden</RouterLink>
       <nav aria-label="Learning tools">
         <RouterLink to="/home"><ToolIcon name="Home" />Home</RouterLink>
         <button @click="openBoard" aria-haspopup="dialog"><ToolIcon name="Talk" />Talk</button>
@@ -140,6 +140,8 @@ onBeforeUnmount(() => {
 .dark { --paper:#101820; --text:white; --fill:#1c3040; --accent:#ffe379; --line:#dfebf5 }
 .tools { display:flex; align-items:center; justify-content:space-between; max-width:1160px; margin:auto; padding:.5em 1em; gap:1em }
 .brand { white-space:nowrap; font-size:clamp(24px,2.2vw,32px) }
+.support a.brand-home { background:transparent; border:0; min-height:0; padding:4px 6px; border-radius:.6em; font-weight:800; color:var(--text) }
+.support a.brand-home:hover { opacity:.85 }
 nav,.choices { display:grid; gap:.55em; grid-template-columns:repeat(4,minmax(0,1fr)) }
 nav { width:min(100%,34em); font-size:max(1em,18px) }
 .support :is(a,button) { display:flex; align-items:center; justify-content:center; gap:.3em;

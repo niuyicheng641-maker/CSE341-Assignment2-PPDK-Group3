@@ -37,6 +37,11 @@
           }}
         </p>
 
+        <div class="actions-row" style="margin-top: 12px;">
+          <RouterLink class="button button-secondary" to="/login">← Back to classroom</RouterLink>
+          <RouterLink class="button button-secondary" to="/dashboard">Teacher dashboard</RouterLink>
+        </div>
+
         <details><summary>Teacher tools</summary>
         <p>
           <strong>Signed in as:</strong> {{ teacherName }}
@@ -84,7 +89,7 @@
           <h2>{{ store.activeLearner.display_name }}</h2>
         </div>
 
-        <RouterLink class="button" to="/home">My garden →</RouterLink>
+        <RouterLink class="button" to="/home">← Back</RouterLink>
         <p class="hint">Saved interaction preferences for this learner.</p>
 
         <dl class="preferences-list">
