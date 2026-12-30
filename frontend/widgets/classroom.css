@@ -7,7 +7,8 @@ body:has(.child-home) {
 .app-shell .app-header { padding:0 0 1.15rem; display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:center;
   border-bottom:1px solid var(--border); margin-bottom:1.4rem }
 .app-shell .app-title { font:800 1.45em/1 Baloo,Nunito,sans-serif; display:flex; align-items:center; gap:.42em;
-  letter-spacing:-.02em; color:#0d5243 }
+  letter-spacing:-.02em; color:#0d5243; text-decoration:none; border-radius:10px }
+.app-shell a.app-title:hover { opacity:.85 }
 .app-title img { width:1.42em }
 .app-caption { font-size:.88em; font-weight:750; color:var(--muted); border-left:1px solid var(--border); padding-left:1rem }
 .app-shell .m4-page { grid-template-columns:minmax(0,1fr); min-width:0 }

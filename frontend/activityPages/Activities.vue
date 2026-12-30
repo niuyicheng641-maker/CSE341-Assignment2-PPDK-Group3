@@ -60,6 +60,9 @@ function showShelf() {
   window.speechSynthesis?.cancel();
   current.value = undefined;
   shelf.value = true;
+  if (!window.location.search.includes("view=badges")) {
+    window.history.pushState({ ...(window.history.state ?? {}), gardenView: "badges" }, "", `${window.location.pathname}?view=badges`);
+  }
   announcePage();
 }
 const answers = ref<number[][]>([]),
@@ -212,15 +215,53 @@ function internet() {
   if (exercises.value.length) void sync();
   else void load();
 }
+function syncViewFromHistory() {
+  window.speechSynthesis?.cancel();
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("activity");
+  if (code) {
+    const match = exercises.value.find((e) => e.code === code);
+    if (match) {
+      if (current.value?.code !== match.code) {
+        freshBadge.value = "";
+        level.value = difficulty(match.code);
+        shelf.value = false;
+        current.value = match;
+        finished.value = false;
+        receipt.value = undefined;
+        index.value = 0;
+        chosen.value = undefined;
+        answers.value = match.steps.map(() => []);
+        clock.restart();
+        key = newId();
+        speak(match.steps[0].prompt);
+        requestAnimationFrame(() => { if (alive && current.value === match) prepareAudio(); });
+      }
+      announcePage();
+      return;
+    }
+  }
+  if (params.get("view") === "badges") {
+    current.value = undefined;
+    shelf.value = true;
+    announcePage();
+    return;
+  }
+  current.value = undefined;
+  shelf.value = false;
+  announcePage();
+}
 onMounted(() => {
   void load();
   window.addEventListener("online", internet);
   window.addEventListener("ppdk:quiet", quietEvent);
+  window.addEventListener("popstate", syncViewFromHistory);
 });
 onUnmounted(() => {
   alive = false;
   window.removeEventListener("online", internet);
   window.removeEventListener("ppdk:quiet", quietEvent);
+  window.removeEventListener("popstate", syncViewFromHistory);
   window.speechSynthesis?.cancel();
   void audio?.close();
 });
@@ -229,6 +270,10 @@ function start(ex: Exercise) {
   level.value = difficulty(ex.code);
   shelf.value = false;
   current.value = ex;
+  const targetSearch = `?activity=${encodeURIComponent(ex.code)}`;
+  if (window.location.search !== targetSearch) {
+    window.history.pushState({ ...(window.history.state ?? {}), gardenView: "activity", code: ex.code }, "", `${window.location.pathname}${targetSearch}`);
+  }
   announcePage();
   finished.value = false;
   receipt.value = undefined;
@@ -242,6 +287,13 @@ function start(ex: Exercise) {
 }
 function home() {
   window.speechSynthesis?.cancel();
+  if (window.history.state?.gardenView) {
+    window.history.back();
+    return;
+  }
+  if (window.location.search) {
+    window.history.replaceState({ ...(window.history.state ?? {}), gardenView: undefined, code: undefined }, "", window.location.pathname);
+  }
   current.value = undefined;
   shelf.value = false;
   announcePage();
@@ -296,6 +348,9 @@ function next() {
           <Icon name="back" /> Activities
         </button>
         <div v-else class="library-title">
+          <RouterLink class="back" to="/home" aria-label="Back to home">
+            <Icon name="back" /> Back
+          </RouterLink>
           <Picture name="book" />
           <div>
             <h1>Play &amp; learn</h1>
